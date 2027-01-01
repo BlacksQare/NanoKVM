@@ -130,6 +130,7 @@ const pl = {
       control: 'Klawiatura i mysz',
       chooseVideo: 'Wybierz urządzenie wideo',
       choosePort: 'Wybierz port szeregowy',
+      allPorts: 'Pokaż wszystkie porty',
       noVideo: 'Nie znaleziono urządzeń wideo',
       connected: 'Połączono',
       change: 'Zmień',
@@ -146,6 +147,26 @@ const pl = {
       helpAfter:
         'Uruchom je w terminalu, a potem uruchom ponownie {{browser}}. {{browser}} pokaże wtedy, że jest zarządzany przez organizację; chodzi o ten plik.',
       copy: 'Kopiuj polecenie'
+    },
+    paste: {
+      title: 'Wklejanie tekstu',
+      text: 'Tekst do wpisania',
+      placeholder: 'Wpisz lub wklej tekst tutaj',
+      layout: 'Układ klawiatury drugiego komputera',
+      missing: 'Ten układ nie pozwala wpisać:',
+      failed: 'Wpisywanie przerwano, bo utracono połączenie.',
+      summary: 'Znaki: {{total}}, co najmniej {{seconds}} s',
+      type: 'Wpisz tekst',
+      typeWithout: 'Wpisz bez nich',
+      typing: 'Wpisywanie…',
+      progress: 'Znaki: {{typed}} z {{total}}',
+      stop: 'Zatrzymaj'
+    },
+    screenshot: {
+      title: 'Zrzut ekranu',
+      full: 'Cały ekran',
+      area: 'Zaznacz obszar',
+      hint: 'Przeciągnij, aby zaznaczyć obszar. Esc anuluje.'
     },
     recorder: {
       start: 'Nagraj obraz',

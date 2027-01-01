@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CircleDotIcon, SquareIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { getTimestampedName } from '@/libs/download.ts';
 import { camera } from '@/libs/media/camera';
 import { getRecordingBitrate } from '@/libs/media/quality.ts';
 import { createRecordingFile } from '@/libs/media/recording-file.ts';
@@ -62,9 +63,7 @@ export const VideoRecorder = ({ onRecordingChange }: VideoRecorderProps) => {
     }
 
     try {
-      const file = await createRecordingFile(
-        `recording-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.webm`
-      );
+      const file = await createRecordingFile(getTimestampedName('recording', 'webm'));
       if (!file) return;
 
       const recorder = new MediaRecorder(stream, {

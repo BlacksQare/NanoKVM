@@ -1,10 +1,10 @@
-# NanoKVM-USB Browser
+# NanoKVM web app
 
-This is the NanoKVM-USB browser version project.
-
-Online website: [usbkvm.sipeed.com](https://usbkvm.sipeed.com).
+Live at [kvm.lisowski.dev](https://kvm.lisowski.dev). For what it does and how to use it, see the [main README](../README.md).
 
 ## Development
+
+Needs Node.js 24 and pnpm.
 
 ```shell
 cd browser
@@ -12,20 +12,15 @@ pnpm install
 pnpm dev
 ```
 
+Then open `http://localhost:3001`.
+
+| Command | |
+| --- | --- |
+| `pnpm build` | Check the types and build to `dist/` |
+| `pnpm preview` | Serve the build, including the service worker |
+| `pnpm lint` | Run ESLint |
+| `pnpm format` | Format with Prettier |
+
 ## Deployment
 
-1. Execute `pnpm build` to build the project.
-2. Execute `pnpm install -g http-server` to install http-server.
-3. Execute `cd dist` to change working directory to `dist/` .
-4. Execute `http-server -p 8080 -a localhost` to run the service.
-5. Open the Chrome browser and visit `http://localhost:8080`.
-
-### Deploy in Docker
-
-```shell
-git clone https://github.com/BlacksQare/NanoKVM-USB.git
-cd NanoKVM-USB
-docker-compose up -d
-```
-
-Then visit `http://localhost:9000` in your browser.
+Every push to `main` is deployed to [kvm.lisowski.dev](https://kvm.lisowski.dev) from the `Dockerfile` in the root of the repository. To host it elsewhere, use that image or serve `dist/` with any static web server over HTTPS.

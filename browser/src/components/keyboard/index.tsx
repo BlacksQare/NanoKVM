@@ -30,7 +30,7 @@ export const Keyboard = () => {
     }
 
     if (!isKeyboardEnabled) {
-      releaseKeys();
+      // The cleanup has released the keys
       return;
     }
 

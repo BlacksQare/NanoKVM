@@ -1,63 +1,61 @@
-# NanoKVM-USB
-
 <div align="center">
 
-![NanoKVM-USB](https://wiki.sipeed.com/hardware/assets/NanoKVM/usb/NanoKVM-USB.png)
+<img src="browser/public/icons/app-512.png" width="128" alt="">
+
+# NanoKVM
+
+See and control another computer from your browser, over USB.
+
+**[Open the app: kvm.lisowski.dev](https://kvm.lisowski.dev)**
+
+![The app showing another computer, with the mouse settings open](browser/public/screenshots/control.png)
 
 </div>
 
-> Finger-sized 4K USB KVM for Server/SBCs
+NanoKVM is a web app for the [Sipeed NanoKVM-USB](https://sipeed.com/nanokvm/usb), a small adapter that captures the HDMI output of a computer and acts as its keyboard and mouse. Nothing has to be installed on either computer.
 
-## Introduction
+This is an independent fork of [sipeed/NanoKVM-USB](https://github.com/sipeed/NanoKVM-USB). It contains the web app only and is not affiliated with Sipeed.
 
-The NanoKVM-USB is a convenient tool for operations and multi-device collaboration. It allows you to perform maintenance tasks without the need for a keyboard, mouse, or monitor. Using just a single computer and no additional software downloads, you can start graphical operations directly through the Chrome browser.
+## Features
 
-NanoKVM-USB captures HDMI video signals and transmits them to the host via USB 3.0. Unlike typical USB capture cards, NanoKVM-USB also captures keyboard and mouse input from the host and sends it to the target machine in real-time, eliminating the need for traditional screen and peripheral connections. It also supports HDMI loop-out, with a maximum resolution of 4K@30Hz, making it easy to connect to a large display.
+* **Installable app** that opens in its own window and starts offline
+* **Remembers your devices** and connects to them by itself
+* **Best picture by default:** up to 4K at 60 fps, with the received resolution and frame rate shown
+* **Sound** from the other computer, with a level meter that helps to find problems
+* **Keyboard and mouse**, shortcuts such as Ctrl+Alt+Del, and an on-screen keyboard
+* **Paste text** with a preview, for US, UK, Polish, German, French, Spanish and Italian keyboard layouts
+* **Screenshots and recordings** of the other computer
+* **Mouse jiggler** that keeps the other computer awake
 
-![wiring](https://wiki.sipeed.com/hardware/assets/NanoKVM/usb/wiring.png)
-<br>
+## Get started
 
-## Technical Specifications
+1. Connect the HDMI output and a USB port of the computer you want to control to the NanoKVM-USB, and the NanoKVM-USB to this computer with a **USB 3.0** cable. Sipeed's [guide](https://wiki.sipeed.com/nanokvmusb) shows the ports.
+2. Open [kvm.lisowski.dev](https://kvm.lisowski.dev) in desktop Chrome, Brave or another Chromium-based browser.
+3. Allow camera access, then choose the video device and the serial port. This is needed only once.
 
-| | NanoKVM-USB | Mini-KVM | KIWI-KVM |
-| --- | :---: | :---: | :---: |
-| HDMI Input | 4K@30fps / Pro 4K@60fps  | 1080P@60fps | 4K@30fps |
-| HDMI Loopout | 4K@30fps / Pro 4K@60fps | None | None |
-| USB Capture | 1080P@60fps / Pro 4K@60fps | 1080P@60fps | 1080P@60fps |
-| USB Interface | USB3.0 | USB2.0 | USB3.0 |
-| USB Switch | Yes | Yes | No |
-| Keyboard & Mouse | Yes | Yes | Yes |
-| Clipboard | Yes | Yes | Yes |
-| Software | No setup needed, works in Chrome | Host App required | Host App required |
-| Latency | 50-100ms | 50-100ms | 50-100ms |
-| Volume | 57x25x23mm | 61x13.5x53mm | 80x80x10mm |
-| Shell Material | Aluminum Alloy | Aluminum Alloy | Plastics |
-| Color | Black / Blue / Red | Black | Black |
-| Price | `$39.9/$49.9`, Pro `$59.9/$69.9` | `$89 / $109` | `$69 / $99` |
-
-<br>
-
-![interface](https://wiki.sipeed.com/hardware/assets/NanoKVM/usb/interface.jpg)
-
-> **Note:** For the best experience, please use a USB 3.0 cable to connect the device.
-
-## Web Application
-
-This repository contains the web application only, in [`browser`](browser). It needs desktop Chrome, Brave or another Chromium-based browser.
-
-### Deployment
-
-Run `docker-compose up -d` and open `http://localhost:9000`, or build and serve it yourself as described in the [browser README](browser/README.md).
-
-> Camera, microphone, serial port and installation only work in a secure context: serve the application from `localhost` or over HTTPS.
+The picture, the sound and your keys stay between your computer and the NanoKVM-USB. They are not sent to the website.
 
 ### Install as an app
 
-The application is a PWA. Use the install icon in Chrome's address bar, or **Settings → Install App** in the toolbar. Once installed it opens in its own window and starts offline. When a new version is deployed the app offers to update; it never reloads by itself, because that would end the current session.
+Use the install icon in the address bar, or **Settings → Install App** in the toolbar. When a new version is available the app offers to update; it never reloads by itself, because that would end the current session.
+
+## Using the app
+
+The toolbar hides itself. Move the pointer to the handle at the top edge to show it, or turn on **Settings → Always Show Toolbar**.
+
+### Paste text
+
+**Keyboard → Paste** types the text on the other computer key by key. Choose the keyboard layout that is set *on the other computer*; the layouts follow Windows. Characters that the layout cannot type are listed before anything is sent.
+
+### Screenshots
+
+**Screenshot** saves the whole screen or a selected area as PNG, in the resolution of the other computer.
 
 ### Remembered devices
 
 The video device and the serial port are remembered and connected automatically, both at the start and when they are plugged in later. This can be turned off in **Devices → Connect Automatically**.
+
+If your port is not in the list, use **Show All Serial Ports**.
 
 Chrome on Linux forgets serial ports that report no USB serial number when it is closed, and then asks for the port again. To allow it permanently, click **Why?** in the message at the bottom and run the command shown there. It creates a browser policy ([`SerialAllowUsbDevicesForUrls`](https://chromeenterprise.google/policies/#SerialAllowUsbDevicesForUrls)) for this site and this kind of device. The command uses the right folder for Chrome, Chromium, Brave and Edge.
 
@@ -72,6 +70,8 @@ Chrome on Linux forgets serial ports that report no USB serial number when it is
 
 Set the controlled computer to the same resolution, so that nothing is scaled. The 4K model offers it 1080p and 4K only: 1440p is a 4K picture that was scaled down. 4K at 60 fps does not fit through USB 3.0 uncompressed, so text can look better in 1080p. If the frame rate is low, use a USB 3 port and cable, or turn on hardware acceleration in Chrome.
 
+## Troubleshooting
+
 ### Linux serial port permission
 
 If connecting to the serial port fails with a permission error, run the command for your system, then log out and log back in.
@@ -81,7 +81,7 @@ If connecting to the serial port fails with a permission error, run the command 
 
 ### No audio
 
-The speaker icon in the toolbar has an orange badge when audio is not connected. The toolbar hides itself; move the pointer to the handle at the top edge to show it. Click the icon to see the reason, to select the audio input, and to see the incoming level:
+The speaker icon in the toolbar has an orange badge when audio is not connected. Click the icon to see the reason, to select the audio input, and to see the incoming level:
 
 * **The level moves but nothing is heard:** the problem is on the output side. Check the volume of Chrome in the system mixer and the selected output device.
 * **The level does not move:** the capture device delivers silence. On the controlled computer, select the HDMI output as the sound output. On this computer, check that the input is not muted in the system sound settings.
@@ -89,8 +89,18 @@ The speaker icon in the toolbar has an orange badge when audio is not connected.
 
 On Linux, `pactl list short sources` shows whether the system itself sees the audio input. If it is missing, check that the profile of the card is not set to *Off*.
 
-## Where to Buy
+## Run it yourself
 
-* [AliExpress Store]() (To be released)
-* [Taobao Store]() (To be released)
-* [Pre-sale Page](https://sipeed.com/nanokvm/usb)
+```shell
+git clone https://github.com/BlacksQare/NanoKVM-USB.git
+cd NanoKVM-USB
+docker compose up -d
+```
+
+Then open `http://localhost:9000`. Camera, serial port and installation only work in a secure context: serve the app from `localhost` or over HTTPS.
+
+To work on the code, see the [development notes](browser/README.md).
+
+## Credits and license
+
+The hardware and the original software are made by [Sipeed](https://github.com/sipeed/NanoKVM-USB). This fork is distributed under the same license, [GPL-3.0](LICENSE).

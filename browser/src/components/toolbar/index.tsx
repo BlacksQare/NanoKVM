@@ -16,6 +16,7 @@ import { DisplayPanel } from './display.tsx';
 import { Fullscreen } from './fullscreen.tsx';
 import { KeyboardPanel } from './keyboard.tsx';
 import { MousePanel } from './mouse.tsx';
+import { ScreenshotPanel } from './screenshot.tsx';
 import { SettingsPanel } from './settings.tsx';
 import { VideoRecorder } from './video-recorder.tsx';
 
@@ -107,6 +108,7 @@ export const Toolbar = () => {
         )}
 
         <div className="toolbar-separator" />
+        <ScreenshotPanel />
         <VideoRecorder onRecordingChange={setIsRecording} />
         <SettingsPanel />
         <Fullscreen />

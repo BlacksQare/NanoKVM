@@ -128,6 +128,7 @@ const en = {
       control: 'Keyboard and Mouse',
       chooseVideo: 'Choose Video Device',
       choosePort: 'Choose Serial Port',
+      allPorts: 'Show All Serial Ports',
       noVideo: 'No video devices found',
       connected: 'Connected',
       change: 'Change',
@@ -144,6 +145,26 @@ const en = {
       helpAfter:
         'Run it in a terminal, then restart {{browser}}. {{browser}} will then show that it is managed by an organization; that refers to this file.',
       copy: 'Copy Command'
+    },
+    paste: {
+      title: 'Paste Text',
+      text: 'Text to type',
+      placeholder: 'Enter or paste the text here',
+      layout: 'Keyboard Layout of the Other Computer',
+      missing: 'This layout cannot type:',
+      failed: 'Typing stopped because the connection was lost.',
+      summary: '{{total}} characters, at least {{seconds}} s',
+      type: 'Type Text',
+      typeWithout: 'Type Without Them',
+      typing: 'Typing…',
+      progress: '{{typed}} of {{total}} characters',
+      stop: 'Stop'
+    },
+    screenshot: {
+      title: 'Screenshot',
+      full: 'Whole Screen',
+      area: 'Select Area',
+      hint: 'Drag to select an area. Press Esc to cancel.'
     },
     recorder: {
       start: 'Record Video',

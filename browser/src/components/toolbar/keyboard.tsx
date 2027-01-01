@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSetAtom } from 'jotai';
-import { KeyboardIcon, PlusIcon } from 'lucide-react';
+import { ClipboardIcon, KeyboardIcon, PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Field } from '@/components/ui/controls.tsx';
@@ -38,6 +38,8 @@ export const KeyboardPanel = () => {
   const setIsKeyboardOpen = useSetAtom(isKeyboardOpenAtom);
   const setOpenPanel = useSetAtom(openPanelAtom);
 
+  // The text to paste, or null while the dialog is closed
+  const [pasteText, setPasteText] = useState<string | null>(null);
   const [isRecorderOpen, setIsRecorderOpen] = useState(false);
   const [custom, setCustom] = useState<ShortcutInterface[]>(() =>
     JSON.parse(storage.getShortcuts() ?? '[]')
@@ -46,6 +48,13 @@ export const KeyboardPanel = () => {
   function save(shortcuts: ShortcutInterface[]) {
     setCustom(shortcuts);
     storage.setShortcuts(JSON.stringify(shortcuts));
+  }
+
+  async function openPaste() {
+    // Without access to the clipboard, the text can be entered in the dialog
+    const text = await navigator.clipboard.readText().catch(() => '');
+    setPasteText(text);
+    setOpenPanel(null);
   }
 
   function toggleVirtualKeyboard() {
@@ -62,7 +71,10 @@ export const KeyboardPanel = () => {
     <>
       <PanelButton id="keyboard" label={t('menu.keyboard')} icon={<KeyboardIcon size={18} />}>
         <div className="grid grid-cols-2 gap-2">
-          <Paste />
+          <button type="button" className="button" onClick={openPaste}>
+            <ClipboardIcon size={16} />
+            {t('keyboard.paste')}
+          </button>
           <button type="button" className="button" onClick={toggleVirtualKeyboard}>
             <KeyboardIcon size={16} />
             {t('keyboard.onScreen')}
@@ -89,6 +101,7 @@ export const KeyboardPanel = () => {
       </PanelButton>
 
       {/* Outside of the panel, which closes as soon as something else is clicked */}
+      {pasteText !== null && <Paste initialText={pasteText} onClose={() => setPasteText(null)} />}
       <Recorder
         shortcuts={custom}
         addShortcut={(shortcut) => save([...custom, shortcut])}

@@ -9,9 +9,7 @@ export type VideoMode = 'auto' | Resolution;
 export type Rotation = 0 | 90 | 180 | 270;
 
 export type AudioPreference =
-  | { mode: 'auto' }
-  | { mode: 'off' }
-  | { mode: 'device'; id: string; label: string };
+  { mode: 'auto' } | { mode: 'off' } | { mode: 'device'; id: string; label: string };
 
 export type SavedVideoDevice = { id: string; label: string };
 

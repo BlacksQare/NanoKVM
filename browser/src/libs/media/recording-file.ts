@@ -1,3 +1,5 @@
+import { download } from '@/libs/download.ts';
+
 export type RecordingFile = {
   write: (data: Blob) => Promise<void>;
   close: () => Promise<void>;
@@ -33,13 +35,7 @@ function createDownload(name: string): RecordingFile {
       parts.push(data);
     },
     close: async () => {
-      const url = URL.createObjectURL(new Blob(parts, { type: 'video/webm' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = name;
-      link.click();
-      // The download reads the data after the click returns
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      download(new Blob(parts, { type: 'video/webm' }), name);
     }
   };
 }

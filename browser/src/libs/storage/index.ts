@@ -23,6 +23,7 @@ const MOUSE_MODE_KEY = 'nanokvm-usb-mouse-mode';
 const MOUSE_SCROLL_DIRECTION_KEY = 'nanokvm-usb-mouse-scroll-direction';
 const MOUSE_SCROLL_INTERVAL_KEY = 'nanokvm-usb-mouse-scroll-interval';
 const MOUSE_JIGGLER_MODE_KEY = 'nanokvm-usb-mouse-jiggler-mode';
+const PASTE_LAYOUT_KEY = 'nanokvm-usb-paste-layout';
 const KEYBOARD_SHORTCUT_KEY = 'nanokvm-usb-keyboard-shortcut';
 
 export function getLanguage() {
@@ -190,4 +191,12 @@ export function getMouseJigglerMode(): 'enable' | 'disable' {
 
 export function setMouseJigglerMode(jiggler: 'enable' | 'disable'): void {
   localStorage.setItem(MOUSE_JIGGLER_MODE_KEY, jiggler);
+}
+
+export function getPasteLayout(): string | null {
+  return localStorage.getItem(PASTE_LAYOUT_KEY);
+}
+
+export function setPasteLayout(layout: string): void {
+  localStorage.setItem(PASTE_LAYOUT_KEY, layout);
 }

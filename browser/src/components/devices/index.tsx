@@ -87,6 +87,15 @@ export const ControlDevice = ({ isProminent }: { isProminent?: boolean }) => {
           {isConnected ? t('devices.change') : t('devices.choosePort')}
         </button>
       </div>
+      {!isConnected && (
+        <button
+          type="button"
+          className="secondary self-start underline"
+          onClick={() => requestSerial({})}
+        >
+          {t('devices.allPorts')}
+        </button>
+      )}
       {hasError && <span className="text-[var(--red)]">{t('serial.failed')}</span>}
     </Field>
   );

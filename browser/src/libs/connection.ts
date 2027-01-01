@@ -22,6 +22,9 @@ import type { VideoMode } from '@/types.ts';
 // A device that was just plugged in can refuse to open for a moment
 const RETRY_DELAYS = [0, 500, 1000, 2000];
 
+// The maker of the serial chip in the NanoKVM-USB
+const NANOKVM_PORTS: SerialPortRequestOptions = { filters: [{ usbVendorId: 0x1a86 }] };
+
 const store = getDefaultStore();
 
 let isStarted = false;
@@ -88,8 +91,13 @@ export async function setVideoMode(mode: VideoMode): Promise<void> {
   if (id) await connectVideo(id);
 }
 
-/** Needs a user gesture. Does nothing if the browser's dialog is cancelled. */
-export async function requestSerial(options?: SerialPortRequestOptions): Promise<void> {
+/**
+ * Lists the ports that can be a NanoKVM-USB, or those given by `options`. Needs a user gesture, and
+ * does nothing if the browser's dialog is cancelled.
+ */
+export async function requestSerial(
+  options: SerialPortRequestOptions = NANOKVM_PORTS
+): Promise<void> {
   let port: SerialPort;
   try {
     port = await navigator.serial.requestPort(options);
