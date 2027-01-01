@@ -5,22 +5,15 @@ import { MonitorIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Field, Segmented } from '@/components/ui/controls.tsx';
-import { resolutionAtom, videoRotationAtom, videoScaleAtom } from '@/jotai/device.ts';
+import { videoModeAtom, videoRotationAtom, videoScaleAtom } from '@/jotai/device.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
-import { setResolution } from '@/libs/connection.ts';
+import { setVideoMode } from '@/libs/connection.ts';
+import { RESOLUTIONS } from '@/libs/media/quality.ts';
 import * as storage from '@/libs/storage';
 import type { Resolution, Rotation } from '@/types.ts';
 
 import { PanelButton } from './button.tsx';
-
-const RESOLUTIONS: Resolution[] = [
-  { width: 3840, height: 2160 },
-  { width: 2560, height: 1440 },
-  { width: 1920, height: 1080 },
-  { width: 1280, height: 720 },
-  { width: 800, height: 600 },
-  { width: 640, height: 480 }
-];
+import { ReceivedQuality } from './received-quality.tsx';
 
 const ROTATIONS: Rotation[] = [0, 90, 180, 270];
 
@@ -71,13 +64,13 @@ export const DisplayPanel = () => {
 const ResolutionField = () => {
   const { t } = useTranslation();
 
-  const resolution = useAtomValue(resolutionAtom);
+  const mode = useAtomValue(videoModeAtom);
   const setIsKeyboardEnable = useSetAtom(isKeyboardEnableAtom);
 
   const [custom, setCustom] = useState(() => storage.getCustomResolutions() ?? []);
   const [isAdding, setIsAdding] = useState(false);
-  const [width, setWidth] = useState<number | null>(resolution.width);
-  const [height, setHeight] = useState<number | null>(resolution.height);
+  const [width, setWidth] = useState<number | null>(1920);
+  const [height, setHeight] = useState<number | null>(1080);
 
   // Typed digits belong to the fields, not to the other computer
   useEffect(() => {
@@ -91,7 +84,7 @@ const ResolutionField = () => {
     storage.setCustomResolution(width, height);
     setCustom(storage.getCustomResolutions() ?? []);
     setIsAdding(false);
-    setResolution(width, height);
+    setVideoMode({ width, height });
   }
 
   function removeCustom() {
@@ -100,20 +93,24 @@ const ResolutionField = () => {
   }
 
   const resolutions = new Map(
-    [...RESOLUTIONS, ...custom, resolution].map((item) => [toKey(item), item])
+    [...RESOLUTIONS, ...custom, ...(mode === 'auto' ? [] : [mode])].map((item) => [
+      toKey(item),
+      item
+    ])
   );
 
   return (
     <Field label={t('video.resolution')}>
       <Select
         aria-label={t('video.resolution')}
-        value={toKey(resolution)}
-        options={[...resolutions.keys()].map((key) => ({ value: key, label: key }))}
-        onChange={(key) => {
-          const { width, height } = resolutions.get(key)!;
-          setResolution(width, height);
-        }}
+        value={mode === 'auto' ? mode : toKey(mode)}
+        options={[
+          { value: 'auto', label: t('video.best') },
+          ...[...resolutions.keys()].map((key) => ({ value: key, label: key }))
+        ]}
+        onChange={(key) => setVideoMode(resolutions.get(key) ?? 'auto')}
       />
+      <ReceivedQuality />
 
       {isAdding ? (
         <div className="flex items-center gap-2">

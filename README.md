@@ -61,6 +61,12 @@ The video device and the serial port are remembered and connected automatically,
 
 Chrome on Linux forgets serial ports that report no USB serial number when it is closed, and then asks for the port again. To allow it permanently, click **Why?** in the message at the bottom and run the command shown there. It creates a Chrome policy ([`SerialAllowUsbDevicesForUrls`](https://chromeenterprise.google/policies/#SerialAllowUsbDevicesForUrls)) for this site and this kind of device. For Chromium, use `/etc/chromium/policies/managed` instead of `/etc/opt/chrome/policies/managed`.
 
+### Picture quality
+
+**Display → Resolution → Best Available** is the default. It uses the highest resolution that the device offers at 50 fps or more, which is 4K at 60 fps on the Pro model. The line below it shows the resolution and frame rate that really arrive.
+
+If 4K at 60 fps is not reached, connect the device directly to a USB 3 port with a USB 3 cable, and check that the controlled computer itself sends 4K at 60 Hz. If the resolution is right but the frame rate is low, decoding may be too slow on this computer: turn on hardware acceleration in Chrome, or choose a lower resolution.
+
 ### Linux serial port permission
 
 If connecting to the serial port fails with a permission error, run the command for your system, then log out and log back in.

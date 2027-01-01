@@ -3,7 +3,8 @@ import type {
   Resolution,
   Rotation,
   SavedSerialPort,
-  SavedVideoDevice
+  SavedVideoDevice,
+  VideoMode
 } from '@/types';
 
 const LANGUAGE_KEY = 'nanokvm-usb-language';
@@ -12,7 +13,7 @@ const VIDEO_DEVICE_LABEL_KEY = 'nanokvm-usb-video-device-label';
 const SERIAL_PORT_KEY = 'nanokvm-usb-serial-port';
 const AUTO_CONNECT_KEY = 'nanokvm-usb-auto-connect';
 const AUDIO_PREFERENCE_KEY = 'nanokvm-usb-audio-preference';
-const VIDEO_RESOLUTION_KEY = 'nanokvm-usb-video-resolution';
+const VIDEO_MODE_KEY = 'nanokvm-usb-video-mode';
 const CUSTOM_RESOLUTION_KEY = 'nanokvm-usb-custom-resolution';
 const VIDEO_SCALE_KEY = 'nanokvm-usb-video-scale';
 const VIDEO_ROTATION_KEY = 'nanokvm-usb-video-rotation';
@@ -70,14 +71,13 @@ export function setAudioPreference(preference: AudioPreference): void {
   localStorage.setItem(AUDIO_PREFERENCE_KEY, window.JSON.stringify(preference));
 }
 
-export function setVideoResolution(width: number, height: number) {
-  localStorage.setItem(VIDEO_RESOLUTION_KEY, window.JSON.stringify({ width, height }));
+export function setVideoMode(mode: VideoMode): void {
+  localStorage.setItem(VIDEO_MODE_KEY, window.JSON.stringify(mode));
 }
 
-export function getVideoResolution() {
-  const resolution = localStorage.getItem(VIDEO_RESOLUTION_KEY);
-  if (!resolution) return;
-  return window.JSON.parse(resolution) as Resolution;
+export function getVideoMode(): VideoMode {
+  const mode = localStorage.getItem(VIDEO_MODE_KEY);
+  return mode ? (window.JSON.parse(mode) as VideoMode) : 'auto';
 }
 
 export function getCustomResolutions() {

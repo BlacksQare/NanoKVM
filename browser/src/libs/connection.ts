@@ -3,12 +3,12 @@ import { getDefaultStore } from 'jotai';
 import {
   autoConnectAtom,
   cameraPermissionAtom,
-  resolutionAtom,
   serialErrorAtom,
   serialForgottenAtom,
   serialStateAtom,
   videoDeviceIdAtom,
   videoErrorAtom,
+  videoModeAtom,
   videoStateAtom,
   videoStreamAtom
 } from '@/jotai/device.ts';
@@ -17,6 +17,7 @@ import { camera } from '@/libs/media/camera.ts';
 import { findSavedVideoInput, listInputs } from '@/libs/media/devices.ts';
 import { checkPermission, requestCameraPermission } from '@/libs/media/permission.ts';
 import * as storage from '@/libs/storage';
+import type { VideoMode } from '@/types.ts';
 
 // A device that was just plugged in can refuse to open for a moment
 const RETRY_DELAYS = [0, 500, 1000, 2000];
@@ -42,7 +43,7 @@ export async function start(): Promise<void> {
 }
 
 export async function requestCamera(): Promise<void> {
-  const isGranted = await requestCameraPermission(store.get(resolutionAtom));
+  const isGranted = await requestCameraPermission();
   store.set(cameraPermissionAtom, isGranted ? 'granted' : 'denied');
   await autoConnectVideo();
 }
@@ -55,8 +56,7 @@ export async function connectVideo(id: string): Promise<boolean> {
   store.set(videoErrorAtom, false);
 
   try {
-    const { width, height } = store.get(resolutionAtom);
-    await camera.open(id, width, height);
+    await camera.open(id, store.get(videoModeAtom));
   } catch (err) {
     console.error('failed to open video device: ', err);
     closeVideo();
@@ -80,9 +80,9 @@ export async function connectVideo(id: string): Promise<boolean> {
   return true;
 }
 
-export async function setResolution(width: number, height: number): Promise<void> {
-  store.set(resolutionAtom, { width, height });
-  storage.setVideoResolution(width, height);
+export async function setVideoMode(mode: VideoMode): Promise<void> {
+  store.set(videoModeAtom, mode);
+  storage.setVideoMode(mode);
 
   const id = store.get(videoDeviceIdAtom);
   if (id) await connectVideo(id);

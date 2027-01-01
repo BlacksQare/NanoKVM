@@ -3,6 +3,9 @@ export type Resolution = {
   height: number;
 };
 
+// 'auto' is the best mode that the device offers
+export type VideoMode = 'auto' | Resolution;
+
 export type Rotation = 0 | 90 | 180 | 270;
 
 export type AudioPreference =

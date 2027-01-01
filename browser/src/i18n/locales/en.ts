@@ -16,6 +16,8 @@ const en = {
       mouse: 'Mouse'
     },
     video: {
+      best: 'Best Available',
+      receiving: 'Receiving {{size}} at {{rate}} fps',
       resolution: 'Resolution',
       scale: 'Scale',
       rotation: 'Rotation',

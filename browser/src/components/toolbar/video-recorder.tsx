@@ -3,6 +3,7 @@ import { CircleDotIcon, SquareIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { camera } from '@/libs/media/camera';
+import { getRecordingBitrate } from '@/libs/media/quality.ts';
 
 import { ToolbarButton } from './button.tsx';
 
@@ -74,7 +75,9 @@ export const VideoRecorder = ({ onRecordingChange }: VideoRecorderProps) => {
       fileWritableRef.current = await handle.createWritable();
 
       const recorder = new MediaRecorder(stream, {
-        mimeType: 'video/webm'
+        mimeType: 'video/webm',
+        videoBitsPerSecond: getRecordingBitrate(stream.getVideoTracks()[0]),
+        audioBitsPerSecond: 192_000
       });
 
       recorder.ondataavailable = async (event) => {

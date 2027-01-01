@@ -1,6 +1,8 @@
 import { listInputs, pickAudioInput } from '@/libs/media/devices.ts';
 import { checkPermission } from '@/libs/media/permission.ts';
+import { openBestVideo, openVideoAt } from '@/libs/media/quality.ts';
 import * as storage from '@/libs/storage';
+import type { VideoMode } from '@/types.ts';
 
 export type AudioStatus =
   | 'off' // turned off by the user, or no video is open
@@ -18,8 +20,6 @@ export type AudioState = {
 
 class Camera {
   id: string = '';
-  width: number = 1920;
-  height: number = 1080;
   stream: MediaStream | null = null;
 
   private audioState: AudioState = { status: 'off' };
@@ -35,27 +35,16 @@ class Camera {
     });
   }
 
-  public async open(id: string, width: number, height: number) {
+  public async open(id: string, resolution: VideoMode) {
     if (!id) {
       return;
     }
 
     this.close();
 
-    const video = {
-      deviceId: { exact: id },
-      width: { ideal: width },
-      height: { ideal: height },
-      frameRate: { ideal: 60 },
-      latency: { ideal: 0 },
-      resizeMode: 'none'
-    };
-
     this.id = id;
-    this.width = width;
-    this.height = height;
-
-    this.stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+    this.stream =
+      resolution === 'auto' ? await openBestVideo(id) : await openVideoAt(id, resolution);
 
     // The picture must not wait for the sound
     this.connectAudio();
@@ -109,6 +98,7 @@ class Camera {
         noiseSuppression: false,
         autoGainControl: false,
         sampleRate: 48000,
+        channelCount: { ideal: 2 },
         latency: 0
       };
       const audioStream = await navigator.mediaDevices.getUserMedia({ audio });

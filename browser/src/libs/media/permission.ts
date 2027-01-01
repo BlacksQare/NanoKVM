@@ -1,5 +1,3 @@
-import { Resolution } from '@/types.ts';
-
 export async function checkPermission(device: 'camera' | 'microphone'): Promise<boolean> {
   try {
     const status = await navigator.permissions.query({
@@ -13,15 +11,9 @@ export async function checkPermission(device: 'camera' | 'microphone'): Promise<
   }
 }
 
-export async function requestCameraPermission(resolution?: Resolution) {
+export async function requestCameraPermission() {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        width: { ideal: resolution?.width || 1920 },
-        height: { ideal: resolution?.height || 1080 },
-        frameRate: { ideal: 60 }
-      }
-    });
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
     stream.getTracks().forEach((track) => track.stop());
     return true;
   } catch (err: any) {
