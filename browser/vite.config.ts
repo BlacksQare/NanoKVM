@@ -11,7 +11,7 @@ export default defineConfig({
       // Never reload on its own: that would drop a running KVM session
       registerType: 'prompt',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         globIgnores: ['screenshots/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
@@ -21,48 +21,61 @@ export default defineConfig({
       manifest: {
         id: '/',
         name: 'NanoKVM-USB',
-        short_name: 'NanoKVM-USB',
-        description: 'Control another computer through a NanoKVM-USB device.',
+        short_name: 'NanoKVM',
+        description: 'See and control another computer over USB with a NanoKVM-USB.',
         lang: 'en',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#000000',
+        background_color: '#08080c',
         theme_color: '#000000',
         categories: ['utilities', 'productivity'],
         // The capture device and serial port can only be used by one window at a time
         launch_handler: { client_mode: 'focus-existing' },
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icons/app-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icons/app-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           {
-            src: '/icons/maskable-192.png',
+            src: '/icons/app-maskable-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: '/icons/maskable-512.png',
+            src: '/icons/app-maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
+          },
+          {
+            src: '/icons/app-monochrome-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'monochrome'
           }
         ],
         screenshots: [
+          {
+            src: '/screenshots/control.png',
+            sizes: '1280x720',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Control the other computer'
+          },
           {
             src: '/screenshots/wide.png',
             sizes: '1280x720',
             type: 'image/png',
             form_factor: 'wide',
-            label: 'Select the USB device'
+            label: 'Connect once, and the devices are remembered'
           },
           {
             src: '/screenshots/narrow.png',
             sizes: '540x960',
             type: 'image/png',
             form_factor: 'narrow',
-            label: 'Select the USB device'
+            label: 'Connect once, and the devices are remembered'
           }
         ]
       }

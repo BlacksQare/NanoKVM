@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { camera } from '@/libs/media/camera';
 import { getRecordingBitrate } from '@/libs/media/quality.ts';
+import { createRecordingFile } from '@/libs/media/recording-file.ts';
 
 import { ToolbarButton } from './button.tsx';
 
@@ -22,7 +23,6 @@ export const VideoRecorder = ({ onRecordingChange }: VideoRecorderProps) => {
   }, [isRecording, onRecordingChange]);
 
   const mediaRecorderRef = useRef<MediaRecorder>();
-  const fileWritableRef = useRef<FileSystemWritableFileStream | null>(null);
   const timerRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
 
@@ -62,17 +62,10 @@ export const VideoRecorder = ({ onRecordingChange }: VideoRecorderProps) => {
     }
 
     try {
-      const handle = await (window as any).showSaveFilePicker({
-        suggestedName: `recording-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.webm`,
-        types: [
-          {
-            description: 'Sipeed NanoKVM-USB Recorder',
-            accept: { 'video/webm': ['.webm'] }
-          }
-        ]
-      });
-
-      fileWritableRef.current = await handle.createWritable();
+      const file = await createRecordingFile(
+        `recording-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.webm`
+      );
+      if (!file) return;
 
       const recorder = new MediaRecorder(stream, {
         mimeType: 'video/webm',
@@ -80,21 +73,18 @@ export const VideoRecorder = ({ onRecordingChange }: VideoRecorderProps) => {
         audioBitsPerSecond: 192_000
       });
 
-      recorder.ondataavailable = async (event) => {
-        if (event.data && event.data.size > 0) {
-          if (fileWritableRef.current) {
-            await fileWritableRef.current.write(event.data);
-          } else {
-            recorder.stop();
-          }
+      recorder.ondataavailable = async ({ data }) => {
+        if (data.size === 0) return;
+        try {
+          await file.write(data);
+        } catch (err) {
+          console.error('failed to write recording: ', err);
+          if (recorder.state !== 'inactive') recorder.stop();
         }
       };
 
-      recorder.onstop = async () => {
-        if (fileWritableRef.current) {
-          await fileWritableRef.current.close();
-          fileWritableRef.current = null;
-        }
+      recorder.onstop = () => {
+        file.close().catch((err) => console.error('failed to save recording: ', err));
         stopTimer();
         setElapsedMs(0);
         setIsRecording(false);

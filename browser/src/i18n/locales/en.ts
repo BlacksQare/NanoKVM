@@ -2,7 +2,7 @@ const en = {
   translation: {
     serial: {
       notSupported:
-        'This browser cannot control keyboard and mouse. Use Chrome on a desktop computer.',
+        'This browser cannot control keyboard and mouse. Use Chrome or Brave on a desktop computer.',
       failed: 'The port could not be opened. Close other apps that use it, then choose it again.'
     },
     camera: {
@@ -46,13 +46,16 @@ const en = {
         off: 'Audio is off.',
         noPermission: 'Microphone permission is missing.',
         noInputs:
-          'Chrome reports no audio inputs. Reconnect the device, or quit Chrome completely and start it again.',
+          '{{browser}} reports no audio inputs. Reconnect the device, or quit {{browser}} completely and start it again.',
         notFound: 'The audio input of the capture device was not recognized. Select it below.',
         failed: 'The audio input could not be opened.'
       },
       title: 'Sound'
     },
     keyboard: {
+      shields:
+        'Brave Shields keeps system keys such as Alt+Tab on this computer. Turn Shields off for this site, then use full screen to send them.',
+      noSystemKeys: 'This browser keeps system keys such as Alt+Tab on this computer.',
       paste: 'Paste',
       shortcut: {
         title: 'Shortcuts',
@@ -113,7 +116,8 @@ const en = {
       choose: 'Choose the devices once. They are remembered for next time.',
       waitingTitle: 'Waiting for Your Device',
       waiting: 'Plug in the NanoKVM-USB and it connects by itself.',
-      permission: 'NanoKVM-USB appears to Chrome as a camera, so its picture needs camera access.',
+      permission:
+        'NanoKVM-USB appears to {{browser}} as a camera, so its picture needs camera access.',
       allowCamera: 'Allow Camera Access',
       thisComputer: 'This Computer',
       otherComputer: 'Other Computer'
@@ -132,13 +136,13 @@ const en = {
     },
     control: {
       missing: 'Keyboard and mouse are not connected.',
-      forgotten: 'Chrome needs you to choose the port again.',
+      forgotten: '{{browser}} needs you to choose the port again.',
       connect: 'Connect',
       why: 'Why?',
-      helpTitle: 'Let Chrome Remember the Port',
-      help: 'Chrome on Linux forgets serial ports that have no serial number when it closes. This command allows this site to use your device permanently:',
+      helpTitle: 'Let {{browser}} Remember the Port',
+      help: '{{browser}} on Linux forgets serial ports that have no serial number when it closes. This command allows this site to use your device permanently:',
       helpAfter:
-        'Run it in a terminal, then restart Chrome. Chrome will then show that it is managed by an organization; that refers to this file.',
+        'Run it in a terminal, then restart {{browser}}. {{browser}} will then show that it is managed by an organization; that refers to this file.',
       copy: 'Copy Command'
     },
     recorder: {

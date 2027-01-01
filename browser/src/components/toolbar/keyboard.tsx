@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Field } from '@/components/ui/controls.tsx';
 import { isKeyboardOpenAtom } from '@/jotai/keyboard.ts';
 import { openPanelAtom } from '@/jotai/toolbar.ts';
+import { getBrowser } from '@/libs/browser';
+import { canCaptureSystemKeys } from '@/libs/browser/fullscreen.ts';
 import * as storage from '@/libs/storage';
 
 import { PanelButton } from './button.tsx';
@@ -78,6 +80,12 @@ export const KeyboardPanel = () => {
             </button>
           </div>
         </Field>
+
+        {!canCaptureSystemKeys() && (
+          <p className="secondary">
+            {t(getBrowser().name === 'Brave' ? 'keyboard.shields' : 'keyboard.noSystemKeys')}
+          </p>
+        )}
       </PanelButton>
 
       {/* Outside of the panel, which closes as soon as something else is clicked */}

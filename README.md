@@ -43,7 +43,7 @@ NanoKVM-USB captures HDMI video signals and transmits them to the host via USB 3
 
 ## Web Application
 
-This repository contains the web application only, in [`browser`](browser). It needs desktop Chrome (or another Chromium-based browser).
+This repository contains the web application only, in [`browser`](browser). It needs desktop Chrome, Brave or another Chromium-based browser.
 
 ### Deployment
 
@@ -59,7 +59,12 @@ The application is a PWA. Use the install icon in Chrome's address bar, or **Set
 
 The video device and the serial port are remembered and connected automatically, both at the start and when they are plugged in later. This can be turned off in **Devices → Connect Automatically**.
 
-Chrome on Linux forgets serial ports that report no USB serial number when it is closed, and then asks for the port again. To allow it permanently, click **Why?** in the message at the bottom and run the command shown there. It creates a Chrome policy ([`SerialAllowUsbDevicesForUrls`](https://chromeenterprise.google/policies/#SerialAllowUsbDevicesForUrls)) for this site and this kind of device. For Chromium, use `/etc/chromium/policies/managed` instead of `/etc/opt/chrome/policies/managed`.
+Chrome on Linux forgets serial ports that report no USB serial number when it is closed, and then asks for the port again. To allow it permanently, click **Why?** in the message at the bottom and run the command shown there. It creates a browser policy ([`SerialAllowUsbDevicesForUrls`](https://chromeenterprise.google/policies/#SerialAllowUsbDevicesForUrls)) for this site and this kind of device. The command uses the right folder for Chrome, Chromium, Brave and Edge.
+
+### Brave
+
+* **System keys** such as Alt+Tab and the Windows key only reach the other computer if Shields are off for this site (the lion icon in the address bar) and the app is in full screen.
+* **Recordings** are downloaded when they end, because Brave turns off direct access to files. They are kept by the browser until then, so stop a recording before closing the window.
 
 ### Picture quality
 

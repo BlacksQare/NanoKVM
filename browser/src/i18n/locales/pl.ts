@@ -1,7 +1,8 @@
 const pl = {
   translation: {
     serial: {
-      notSupported: 'Ta przeglądarka nie obsługuje klawiatury i myszy. Użyj Chrome na komputerze.',
+      notSupported:
+        'Ta przeglądarka nie obsługuje klawiatury i myszy. Użyj Chrome lub Brave na komputerze.',
       failed:
         'Nie udało się otworzyć portu. Zamknij inne aplikacje, które go używają, i wybierz go ponownie.'
     },
@@ -46,13 +47,17 @@ const pl = {
         off: 'Dźwięk jest wyłączony.',
         noPermission: 'Brak uprawnienia do mikrofonu.',
         noInputs:
-          'Chrome nie widzi żadnych wejść audio. Podłącz urządzenie ponownie albo całkowicie zamknij i uruchom Chrome.',
+          '{{browser}} nie widzi żadnych wejść audio. Podłącz urządzenie ponownie albo całkowicie zamknij i uruchom {{browser}}.',
         notFound: 'Nie rozpoznano wejścia audio urządzenia przechwytującego. Wybierz je poniżej.',
         failed: 'Nie udało się otworzyć wejścia audio.'
       },
       title: 'Dźwięk'
     },
     keyboard: {
+      shields:
+        'Osłony Brave zatrzymują klawisze systemowe, np. Alt+Tab, na tym komputerze. Wyłącz osłony dla tej strony i użyj pełnego ekranu, aby je wysyłać.',
+      noSystemKeys:
+        'Ta przeglądarka zatrzymuje klawisze systemowe, np. Alt+Tab, na tym komputerze.',
       paste: 'Wklej',
       shortcut: {
         title: 'Skróty',
@@ -113,7 +118,8 @@ const pl = {
       choose: 'Wybierz urządzenia raz. Zostaną zapamiętane na przyszłość.',
       waitingTitle: 'Oczekiwanie na urządzenie',
       waiting: 'Podłącz NanoKVM-USB, a połączy się samo.',
-      permission: 'Chrome widzi NanoKVM-USB jako kamerę, dlatego obraz wymaga dostępu do kamery.',
+      permission:
+        '{{browser}} widzi NanoKVM-USB jako kamerę, dlatego obraz wymaga dostępu do kamery.',
       allowCamera: 'Zezwól na dostęp do kamery',
       thisComputer: 'Ten komputer',
       otherComputer: 'Drugi komputer'
@@ -132,13 +138,13 @@ const pl = {
     },
     control: {
       missing: 'Klawiatura i mysz nie są połączone.',
-      forgotten: 'Chrome wymaga ponownego wyboru portu.',
+      forgotten: '{{browser}} wymaga ponownego wyboru portu.',
       connect: 'Połącz',
       why: 'Dlaczego?',
-      helpTitle: 'Zapamiętanie portu w Chrome',
-      help: 'Chrome na Linuksie po zamknięciu zapomina porty szeregowe bez numeru seryjnego. To polecenie na stałe zezwala tej stronie na używanie Twojego urządzenia:',
+      helpTitle: 'Zapamiętanie portu w {{browser}}',
+      help: '{{browser}} na Linuksie po zamknięciu zapomina porty szeregowe bez numeru seryjnego. To polecenie na stałe zezwala tej stronie na używanie Twojego urządzenia:',
       helpAfter:
-        'Uruchom je w terminalu, a potem uruchom ponownie Chrome. Chrome pokaże wtedy, że jest zarządzany przez organizację; chodzi o ten plik.',
+        'Uruchom je w terminalu, a potem uruchom ponownie {{browser}}. {{browser}} pokaże wtedy, że jest zarządzany przez organizację; chodzi o ten plik.',
       copy: 'Kopiuj polecenie'
     },
     recorder: {

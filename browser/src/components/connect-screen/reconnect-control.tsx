@@ -4,7 +4,7 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import { serialForgottenAtom, serialStateAtom } from '@/jotai/device.ts';
-import { getOperatingSystem } from '@/libs/browser';
+import { getBrowser, getOperatingSystem } from '@/libs/browser';
 import { requestSavedSerial } from '@/libs/connection.ts';
 import * as storage from '@/libs/storage';
 
@@ -76,7 +76,7 @@ export const ReconnectControl = () => {
 };
 
 /**
- * On Linux, Chrome forgets ports without a USB serial number when it is closed. A policy can allow
+ * On Linux, Chromium browsers forget ports without a USB serial number when they are closed. A policy can allow
  * this site to use this kind of port permanently.
  */
 function getPolicyCommand(): string | null {
@@ -91,7 +91,7 @@ function getPolicyCommand(): string | null {
       }
     ]
   });
-  const directory = '/etc/opt/chrome/policies/managed';
+  const directory = getBrowser().policyDirectory;
 
   return `sudo mkdir -p ${directory} && echo '${policy}' | sudo tee ${directory}/nanokvm-usb.json`;
 }
