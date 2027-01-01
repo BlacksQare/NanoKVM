@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/browser/public/icons/app-512.png" width="128" alt="">
+<img src="apps/browser/public/icons/nanokvm-512.png" width="128" alt="">
 
 # NanoKVM
 
@@ -98,8 +98,8 @@ On Linux, `pactl list short sources` shows whether the system itself sees the au
 ## Run it yourself
 
 ```shell
-git clone https://github.com/BlacksQare/NanoKVM-USB.git
-cd NanoKVM-USB
+git clone https://github.com/BlacksQare/NanoKVM.git
+cd NanoKVM
 docker compose up -d
 ```
 

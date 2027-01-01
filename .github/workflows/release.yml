@@ -71,13 +71,13 @@ jobs:
       - name: Create browser archive
         run: |
           cd apps/browser/dist
-          zip -r ../../../nanokvm-usb-browser-${{ needs.create-tag.outputs.release_tag }}.zip .
+          zip -r ../../../nanokvm-browser-${{ needs.create-tag.outputs.release_tag }}.zip .
 
       - name: Upload browser artifact
         uses: actions/upload-artifact@v4
         with:
           name: browser-release
-          path: nanokvm-usb-browser-${{ needs.create-tag.outputs.release_tag }}.zip
+          path: nanokvm-browser-${{ needs.create-tag.outputs.release_tag }}.zip
           if-no-files-found: error
 
   create-release:

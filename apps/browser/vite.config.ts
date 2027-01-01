@@ -26,9 +26,9 @@ export default defineConfig({
       },
       manifest: {
         id: '/',
-        name: 'NanoKVM-USB',
+        name: 'NanoKVM',
         short_name: 'NanoKVM',
-        description: 'See and control another computer over USB with a NanoKVM-USB.',
+        description: 'See and control another computer from your browser, over USB.',
         lang: 'en',
         start_url: '/',
         scope: '/',
@@ -39,23 +39,24 @@ export default defineConfig({
         categories: ['utilities', 'productivity'],
         // The capture device and serial port can only be used by one window at a time
         launch_handler: { client_mode: 'focus-existing' },
+        // An installed app keeps its icon until the address changes, so rename the files with the icon
         icons: [
-          { src: '/icons/app-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/app-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icons/nanokvm-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icons/nanokvm-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           {
-            src: '/icons/app-maskable-192.png',
+            src: '/icons/nanokvm-maskable-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: '/icons/app-maskable-512.png',
+            src: '/icons/nanokvm-maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
           },
           {
-            src: '/icons/app-monochrome-512.png',
+            src: '/icons/nanokvm-monochrome-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'monochrome'

@@ -1,9 +1,9 @@
 services:
-  nanokvm-usb:
+  nanokvm:
     build:
       context: ./
       dockerfile: Dockerfile
-    image: nanokvm-web:latest
-    container_name: nanokvm-usb
+    image: nanokvm:latest
+    container_name: nanokvm
     ports:
       - '9000:80'
