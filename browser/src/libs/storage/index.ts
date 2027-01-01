@@ -1,13 +1,22 @@
-import type { AudioPreference, Resolution, Rotation } from '@/types';
+import type {
+  AudioPreference,
+  Resolution,
+  Rotation,
+  SavedSerialPort,
+  SavedVideoDevice
+} from '@/types';
 
 const LANGUAGE_KEY = 'nanokvm-usb-language';
 const VIDEO_DEVICE_ID_KEY = 'nanokvm-usb-video-device-id';
+const VIDEO_DEVICE_LABEL_KEY = 'nanokvm-usb-video-device-label';
+const SERIAL_PORT_KEY = 'nanokvm-usb-serial-port';
+const AUTO_CONNECT_KEY = 'nanokvm-usb-auto-connect';
 const AUDIO_PREFERENCE_KEY = 'nanokvm-usb-audio-preference';
 const VIDEO_RESOLUTION_KEY = 'nanokvm-usb-video-resolution';
 const CUSTOM_RESOLUTION_KEY = 'nanokvm-usb-custom-resolution';
 const VIDEO_SCALE_KEY = 'nanokvm-usb-video-scale';
 const VIDEO_ROTATION_KEY = 'nanokvm-usb-video-rotation';
-const IS_MENU_OPEN_KEY = 'nanokvm-is-menu-open';
+const IS_TOOLBAR_PINNED_KEY = 'nanokvm-usb-toolbar-pinned';
 const MOUSE_STYLE_KEY = 'nanokvm-usb-mouse-style';
 const MOUSE_MODE_KEY = 'nanokvm-usb-mouse-mode';
 const MOUSE_SCROLL_DIRECTION_KEY = 'nanokvm-usb-mouse-scroll-direction';
@@ -23,12 +32,32 @@ export function setLanguage(language: string) {
   localStorage.setItem(LANGUAGE_KEY, language);
 }
 
-export function setVideoDevice(id: string) {
-  localStorage.setItem(VIDEO_DEVICE_ID_KEY, id);
+export function setVideoDevice(device: SavedVideoDevice): void {
+  localStorage.setItem(VIDEO_DEVICE_ID_KEY, device.id);
+  localStorage.setItem(VIDEO_DEVICE_LABEL_KEY, device.label);
 }
 
-export function getVideoDevice() {
-  return localStorage.getItem(VIDEO_DEVICE_ID_KEY);
+export function getVideoDevice(): SavedVideoDevice | null {
+  const id = localStorage.getItem(VIDEO_DEVICE_ID_KEY);
+  if (!id) return null;
+  return { id, label: localStorage.getItem(VIDEO_DEVICE_LABEL_KEY) ?? '' };
+}
+
+export function setSerialPort(port: SavedSerialPort): void {
+  localStorage.setItem(SERIAL_PORT_KEY, window.JSON.stringify(port));
+}
+
+export function getSerialPort(): SavedSerialPort | null {
+  const port = localStorage.getItem(SERIAL_PORT_KEY);
+  return port ? (window.JSON.parse(port) as SavedSerialPort) : null;
+}
+
+export function getAutoConnect(): boolean {
+  return localStorage.getItem(AUTO_CONNECT_KEY) !== 'false';
+}
+
+export function setAutoConnect(isEnabled: boolean): void {
+  localStorage.setItem(AUTO_CONNECT_KEY, String(isEnabled));
 }
 
 export function getAudioPreference(): AudioPreference {
@@ -98,16 +127,12 @@ export function setVideoRotation(rotation: Rotation): void {
   localStorage.setItem(VIDEO_ROTATION_KEY, String(rotation));
 }
 
-export function getIsMenuOpen(): boolean {
-  const state = localStorage.getItem(IS_MENU_OPEN_KEY);
-  if (!state) {
-    return true;
-  }
-  return state === 'true';
+export function getIsToolbarPinned(): boolean {
+  return localStorage.getItem(IS_TOOLBAR_PINNED_KEY) === 'true';
 }
 
-export function setIsMenuOpen(isOpen: boolean) {
-  localStorage.setItem(IS_MENU_OPEN_KEY, isOpen ? 'true' : 'false');
+export function setIsToolbarPinned(isPinned: boolean): void {
+  localStorage.setItem(IS_TOOLBAR_PINNED_KEY, String(isPinned));
 }
 
 export function getMouseStyle() {

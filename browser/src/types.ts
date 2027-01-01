@@ -9,3 +9,7 @@ export type AudioPreference =
   | { mode: 'auto' }
   | { mode: 'off' }
   | { mode: 'device'; id: string; label: string };
+
+export type SavedVideoDevice = { id: string; label: string };
+
+export type SavedSerialPort = { usbVendorId?: number; usbProductId?: number };

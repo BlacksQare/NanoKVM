@@ -2,40 +2,34 @@ const en = {
   translation: {
     serial: {
       notSupported:
-        'Serial not supported. Please use the desktop Chrome browser to enable mouse and keyboard.',
-      failed: 'Failed to connect serial. Please try again'
+        'This browser cannot control keyboard and mouse. Use Chrome on a desktop computer.',
+      failed: 'The port could not be opened. Close other apps that use it, then choose it again.'
     },
     camera: {
-      tip: 'Waiting for authorization...',
-      denied: 'Permission Denied',
       authorize:
-        'Remote desktop requires camera permission. Please authorize camera in browser settings.',
-      failed: 'Failed to connect camera. Please try again.'
-    },
-    modal: {
-      title: 'Select USB Device',
-      selectVideo: 'Please select a video input device',
-      selectSerial: 'Select serial device'
+        'Camera access is blocked. Allow it with the icon at the left of the address bar, then try again.',
+      failed:
+        'The video device could not be opened. Close other apps that use it, then choose it again.'
     },
     menu: {
-      serial: 'Serial',
       keyboard: 'Keyboard',
       mouse: 'Mouse'
     },
     video: {
       resolution: 'Resolution',
       scale: 'Scale',
-      auto: "Auto",
       rotation: 'Rotation',
-      customResolution: 'Custom',
-      device: 'Device',
+      customResolution: 'Add Custom',
       custom: {
-        title: 'Custom Resolution',
         width: 'Width',
         height: 'Height',
-        confirm: 'Ok',
-        cancel: 'Cancel'
-      }
+        add: 'Add',
+        remove: 'Remove Custom'
+      },
+      title: 'Display',
+      fit: 'Fit',
+      stretch: 'Stretch',
+      crop: 'Crop to Width'
     },
     audio: {
       tip: 'Tip',
@@ -53,21 +47,24 @@ const en = {
           'Chrome reports no audio inputs. Reconnect the device, or quit Chrome completely and start it again.',
         notFound: 'The audio input of the capture device was not recognized. Select it below.',
         failed: 'The audio input could not be opened.'
-      }
+      },
+      title: 'Sound'
     },
     keyboard: {
       paste: 'Paste',
-      virtualKeyboard: 'Keyboard',
       shortcut: {
         title: 'Shortcuts',
-        custom: 'Custom',
+        custom: 'Add',
         capture: 'Click here to capture shortcut',
         clear: 'Clear',
         save: 'Save',
         captureTips:
           'Capturing system-level keys (such as the Windows key) requires full-screen permission.',
-        enterFullScreen: 'Toggle full-screen mode.'
-      }
+        enterFullScreen: 'Toggle full-screen mode.',
+        delete: 'Delete Shortcut'
+      },
+      hide: 'Hide Keyboard',
+      onScreen: 'On-Screen'
     },
     mouse: {
       cursor: {
@@ -77,31 +74,74 @@ const en = {
         cell: 'Cell',
         hide: 'Hide'
       },
-      mode: 'Mouse mode',
-      absolute: 'Absolute mode',
-      relative: 'Relative mode',
-      direction: 'Wheel direction',
-      scrollUp: 'Scroll up',
-      scrollDown: 'Scroll down',
-      speed: 'Wheel speed',
+      mode: 'Mode',
+      direction: 'Scroll Direction',
+      scrollUp: 'Up',
+      scrollDown: 'Down',
+      speed: 'Scroll Speed',
       fast: 'Fast',
       slow: 'Slow',
       requestPointer: 'Using relative mode. Please click desktop to get mouse pointer.',
       jiggler: {
-        title: 'Mouse Jiggler',
-        enable: 'Enable',
-        disable: 'Disable'
-      }
+        title: 'Mouse Jiggler'
+      },
+      absoluteShort: 'Absolute',
+      relativeShort: 'Relative'
     },
     settings: {
       language: 'Language',
-      document: 'Document'
+      document: 'Open Documentation',
+      title: 'Settings'
     },
     pwa: {
-      install: 'Install app',
+      install: 'Install App',
       updateAvailable: 'A new version is available. Updating disconnects the current session.',
       update: 'Update',
       later: 'Later'
+    },
+    toolbar: {
+      title: 'Toolbar',
+      show: 'Show Toolbar',
+      pin: 'Always Show Toolbar',
+      fullscreen: 'Enter Full Screen',
+      exitFullscreen: 'Exit Full Screen'
+    },
+    connect: {
+      title: 'Connect to a Computer',
+      choose: 'Choose the devices once. They are remembered for next time.',
+      waitingTitle: 'Waiting for Your Device',
+      waiting: 'Plug in the NanoKVM-USB and it connects by itself.',
+      permission: 'NanoKVM-USB appears to Chrome as a camera, so its picture needs camera access.',
+      allowCamera: 'Allow Camera Access',
+      thisComputer: 'This Computer',
+      otherComputer: 'Other Computer'
+    },
+    devices: {
+      title: 'Devices',
+      video: 'Video',
+      control: 'Keyboard and Mouse',
+      chooseVideo: 'Choose Video Device',
+      choosePort: 'Choose Serial Port',
+      noVideo: 'No video devices found',
+      connected: 'Connected',
+      change: 'Change',
+      autoConnect: 'Connect Automatically',
+      disconnect: 'Disconnect'
+    },
+    control: {
+      missing: 'Keyboard and mouse are not connected.',
+      forgotten: 'Chrome needs you to choose the port again.',
+      connect: 'Connect',
+      why: 'Why?',
+      helpTitle: 'Let Chrome Remember the Port',
+      help: 'Chrome on Linux forgets serial ports that have no serial number when it closes. This command allows this site to use your device permanently:',
+      helpAfter:
+        'Run it in a terminal, then restart Chrome. Chrome will then show that it is managed by an organization; that refers to this file.',
+      copy: 'Copy Command'
+    },
+    recorder: {
+      start: 'Record Video',
+      stop: 'Stop Recording'
     }
   }
 };

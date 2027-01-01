@@ -6,43 +6,26 @@ const de = {
       failed: 'Verbindung zu Seriell fehlgeschlagen. Bitte erneut versuchen'
     },
     camera: {
-      tip: 'Warten auf Berechtigung...',
-      denied: 'Berechtigung verweigert',
       authorize:
         'Der Remote-Desktop erfordert eine Kamerazulassung. Bitte autorisieren Sie die Kamera in den Browsereinstellungen.',
       failed: 'Kamera konnte nicht verbunden werden. Bitte versuche es erneut.'
     },
-    modal: {
-      title: 'USB-Gerät auswählen',
-      selectVideo: 'Bitte wähle ein Video-Eingabegerät aus',
-      selectSerial: 'Serielles Gerät auswählen'
-    },
     menu: {
-      serial: 'Seriell',
       keyboard: 'Tastatur',
       mouse: 'Maus'
     },
     video: {
       resolution: 'Auflösung',
       scale: 'Skalierung',
-      customResolution: 'Benutzerdefiniert',
-      device: 'Gerät',
       custom: {
-        title: 'Benutzerdefinierte Aufösung',
         width: 'Breite',
-        height: 'Höhe',
-        confirm: 'Ok',
-        cancel: 'Abbrechen'
+        height: 'Höhe'
       }
     },
     keyboard: {
       paste: 'Einfügen',
-      virtualKeyboard: 'Virtuelle Tastatur',
       shortcut: {
-        title: 'Tastenkürzel',
-        ctrlAltDel: 'Strg + Alt + Entfernen',
-        ctrlD: 'Strg + D',
-        winTab: 'Win + Tab'
+        title: 'Tastenkürzel'
       }
     },
     mouse: {
@@ -54,8 +37,6 @@ const de = {
         hide: 'Versteckt'
       },
       mode: 'Mausmodus',
-      absolute: 'Absoluter Modus',
-      relative: 'Relativer Mode',
       direction: 'Scrollrichtung',
       scrollUp: 'Hochscrollen',
       scrollDown: 'Runterscrollen',

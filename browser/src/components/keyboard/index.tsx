@@ -161,7 +161,8 @@ export const Keyboard = () => {
       window.removeEventListener('blur', handleBlur);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
 
-      releaseKeys();
+      // Fails if the port is already gone, and then there is nothing to release
+      releaseKeys().catch(() => {});
     };
   }, [isKeyboardEnabled]);
 

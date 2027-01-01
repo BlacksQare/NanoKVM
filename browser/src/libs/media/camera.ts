@@ -57,11 +57,8 @@ class Camera {
 
     this.stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
 
-    await this.connectAudio();
-  }
-
-  public async updateResolution(width: number, height: number) {
-    return this.open(this.id, width, height);
+    // The picture must not wait for the sound
+    this.connectAudio();
   }
 
   /** (Re)connect audio to the open stream. Never rejects: see getAudioState() for the outcome. */

@@ -1,171 +1,50 @@
-import { CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Alert, Result, Spin } from 'antd';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import { useAtomValue } from 'jotai';
 import { useMediaQuery } from 'react-responsive';
 
-import { DeviceModal } from '@/components/device-modal';
+import { ConnectScreen } from '@/components/connect-screen';
+import { ReconnectControl } from '@/components/connect-screen/reconnect-control.tsx';
 import { Keyboard } from '@/components/keyboard';
-import { Menu } from '@/components/menu';
 import { Mouse } from '@/components/mouse';
+import { Screen } from '@/components/screen';
+import { Toolbar } from '@/components/toolbar';
 import { VirtualKeyboard } from '@/components/virtual-keyboard';
-import {
-  resolutionAtom,
-  serialStateAtom,
-  videoRotationAtom,
-  videoScaleAtom,
-  videoStateAtom
-} from '@/jotai/device.ts';
+import { serialStateAtom, videoStateAtom, videoStreamAtom } from '@/jotai/device.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
-import { device } from '@/libs/device';
-import { camera } from '@/libs/media/camera';
-import { checkPermission, requestCameraPermission } from '@/libs/media/permission.ts';
-import * as storage from '@/libs/storage';
-import type { Resolution } from '@/types.ts';
+import { mouseJigglerModeAtom } from '@/jotai/mouse.ts';
+import { start } from '@/libs/connection.ts';
+import { mouseJiggler } from '@/libs/mouse-jiggler';
 
 const App = () => {
-  const { t } = useTranslation();
   const isBigScreen = useMediaQuery({ minWidth: 850 });
 
-  const videoState = useAtomValue(videoStateAtom);
-  const serialState = useAtomValue(serialStateAtom);
+  const isVideoConnected = useAtomValue(videoStateAtom) === 'connected';
+  // Stays set while another resolution is being opened
+  const hasStream = useAtomValue(videoStreamAtom) !== null;
+  const isControlConnected = useAtomValue(serialStateAtom) === 'connected';
   const isKeyboardEnable = useAtomValue(isKeyboardEnableAtom);
-  const setResolution = useSetAtom(resolutionAtom);
-  const [videoRotation, setVideoRotation] = useAtom(videoRotationAtom);
-  const [videoScale, setVideoScale] = useAtom(videoScaleAtom);
-
-  const [isLoading, setIsLoading] = useState(true);
-  const [isCameraGranted, setIsCameraGranted] = useState(false);
-  const [shouldSwapDimensions, setShouldSwapDimensions] = useState(false);
+  const jigglerMode = useAtomValue(mouseJigglerModeAtom);
 
   useEffect(() => {
-    initResolution();
-    initScale();
-    initRotation();
-
-    return () => {
-      camera.close();
-      device.serialPort.close();
-    };
+    start();
   }, []);
 
   useEffect(() => {
-    setShouldSwapDimensions(videoRotation === 90 || videoRotation === 270);
-  }, [videoRotation]);
-
-  const videoStyle = useMemo(() => {
-    const baseStyle = {
-      transformOrigin: 'center',
-      maxWidth: shouldSwapDimensions ? '100vh' : '100%',
-      maxHeight: shouldSwapDimensions ? '100vw' : '100%'
-    };
-
-    if (videoScale === -2) {
-      return {
-        ...baseStyle,
-        width: '100%',
-        maxHeight: undefined,
-        maxWidth: undefined
-      };
-    }
-
-    if (videoScale === -1) {
-      return {
-        ...baseStyle,
-        width: '100%',
-        height: '100%',
-        objectFit: 'fill',
-        maxHeight: undefined,
-        maxWidth: undefined
-      };
-    }
-
-    if (videoScale === 0) {
-      return {
-        ...baseStyle,
-        width: shouldSwapDimensions ? '100vh' : '100%',
-        height: shouldSwapDimensions ? '100vw' : '100%',
-        objectFit: 'contain',
-        transform: `rotate(${videoRotation}deg)`
-      };
-    }
-
-    return {
-      ...baseStyle,
-      objectFit: 'scale-down',
-      transform: `scale(${videoScale}) rotate(${videoRotation}deg)`
-    };
-  }, [videoScale, videoRotation, shouldSwapDimensions]);
-
-  function initResolution() {
-    const resolution = storage.getVideoResolution();
-    if (resolution) {
-      setResolution(resolution);
-    }
-
-    requestPermission(resolution);
-  }
-
-  function initScale() {
-    const scale = storage.getVideoScale();
-    if (scale) {
-      setVideoScale(scale);
-      return;
-    }
-    setVideoScale(0);
-  }
-
-  function initRotation() {
-    const rotation = storage.getVideoRotation();
-    if (rotation) {
-      setVideoRotation(rotation);
-    }
-  }
-
-  async function requestPermission(resolution?: Resolution) {
-    try {
-      const isGranted = await checkPermission('camera');
-      if (isGranted) {
-        setIsCameraGranted(true);
-        return;
-      }
-
-      const isSuccess = await requestCameraPermission(resolution);
-      setIsCameraGranted(isSuccess);
-    } catch (err: any) {
-      console.log('failed to request media permissions: ', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  if (isLoading) {
-    return <Spin size="large" spinning={isLoading} tip={t('camera.tip')} fullscreen />;
-  }
-
-  if (!isCameraGranted) {
-    return (
-      <Result
-        status="info"
-        title={t('camera.denied')}
-        extra={[<h2 className="text-xl text-white">{t('camera.authorize')}</h2>]}
-      />
-    );
-  }
+    mouseJiggler.setMode(isControlConnected ? jigglerMode : 'disable');
+  }, [isControlConnected, jigglerMode]);
 
   return (
     <>
-      <DeviceModal />
+      <Screen />
 
-      {videoState === 'connected' && (
+      {!hasStream && !isVideoConnected && <ConnectScreen />}
+
+      {hasStream && (
         <>
-          <Menu />
+          <Toolbar />
+          <ReconnectControl />
 
-          {serialState === 'notSupported' && (
-            <Alert message={t('serial.notSupported')} type="warning" banner closable />
-          )}
-
-          {serialState === 'connected' && (
+          {isControlConnected && (
             <>
               <Mouse />
               {isKeyboardEnable && <Keyboard />}
@@ -173,13 +52,6 @@ const App = () => {
           )}
         </>
       )}
-      <video
-        id="video"
-        style={videoStyle as CSSProperties}
-        // muted
-        autoPlay
-        playsInline
-      />
 
       <VirtualKeyboard isBigScreen={isBigScreen} />
     </>

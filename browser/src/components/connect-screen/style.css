@@ -1,0 +1,81 @@
+.connect-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow-y: auto;
+  padding: 24px;
+  /* The violet and cyan of the app icon */
+  background:
+    radial-gradient(60% 70% at 12% 20%, rgba(100, 70, 208, 0.34), transparent),
+    radial-gradient(60% 70% at 88% 80%, rgba(57, 192, 234, 0.24), transparent), #08080c;
+}
+
+.connect-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.connect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--bg-cell);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.link-computer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 92px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.link-cables {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link-cable {
+  padding-bottom: 6px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+  color: var(--label-2);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.link-cable[data-state='connecting'] {
+  animation: link-pulse 1s ease-in-out infinite alternate;
+}
+
+.link-cable[data-state='connected'] {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #8f78f0, #39c0ea) 1;
+  color: var(--label);
+}
+
+@keyframes link-pulse {
+  to {
+    border-color: #39c0ea;
+  }
+}

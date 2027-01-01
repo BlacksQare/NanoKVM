@@ -53,7 +53,13 @@ Run `docker-compose up -d` and open `http://localhost:9000`, or build and serve 
 
 ### Install as an app
 
-The application is a PWA. Use the install icon in Chrome's address bar, or **Settings → Install app** in the menu bar. Once installed it opens in its own window and starts offline. When a new version is deployed the app offers to update; it never reloads by itself, because that would end the current session.
+The application is a PWA. Use the install icon in Chrome's address bar, or **Settings → Install App** in the toolbar. Once installed it opens in its own window and starts offline. When a new version is deployed the app offers to update; it never reloads by itself, because that would end the current session.
+
+### Remembered devices
+
+The video device and the serial port are remembered and connected automatically, both at the start and when they are plugged in later. This can be turned off in **Devices → Connect Automatically**.
+
+Chrome on Linux forgets serial ports that report no USB serial number when it is closed, and then asks for the port again. To allow it permanently, click **Why?** in the message at the bottom and run the command shown there. It creates a Chrome policy ([`SerialAllowUsbDevicesForUrls`](https://chromeenterprise.google/policies/#SerialAllowUsbDevicesForUrls)) for this site and this kind of device. For Chromium, use `/etc/chromium/policies/managed` instead of `/etc/opt/chrome/policies/managed`.
 
 ### Linux serial port permission
 
@@ -64,7 +70,7 @@ If connecting to the serial port fails with a permission error, run the command 
 
 ### No audio
 
-The speaker icon in the menu bar is amber when audio is not connected. Click it to see the reason, to select the audio input, and to see the incoming level:
+The speaker icon in the toolbar has an orange badge when audio is not connected. The toolbar hides itself; move the pointer to the handle at the top edge to show it. Click the icon to see the reason, to select the audio input, and to see the incoming level:
 
 * **The level moves but nothing is heard:** the problem is on the output side. Check the volume of Chrome in the system mixer and the selected output device.
 * **The level does not move:** the capture device delivers silence. On the controlled computer, select the HDMI output as the sound output. On this computer, check that the input is not muted in the system sound settings.

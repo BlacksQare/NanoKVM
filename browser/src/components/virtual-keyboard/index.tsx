@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import clsx from 'clsx';
 import { useAtom } from 'jotai';
 import { XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import Keyboard, { KeyboardButtonTheme } from 'react-simple-keyboard';
 import { Drawer } from 'vaul';
 
@@ -26,6 +27,7 @@ type KeyboardProps = {
 };
 
 export const VirtualKeyboard = ({ isBigScreen }: KeyboardProps) => {
+  const { t } = useTranslation();
   const [isKeyboardOpen, setIsKeyboardOpen] = useAtom(isKeyboardOpenAtom);
 
   const [activeModifierKeys, setActiveModifierKeys] = useState<string[]>([]);
@@ -97,22 +99,24 @@ export const VirtualKeyboard = ({ isBigScreen }: KeyboardProps) => {
     <Drawer.Root open={isKeyboardOpen} onOpenChange={setIsKeyboardOpen} modal={false}>
       <Drawer.Portal>
         <Drawer.Content
+          aria-describedby={undefined}
           className={clsx(
-            'fixed bottom-0 left-0 right-0 z-[999] mx-auto overflow-hidden rounded bg-white outline-none',
-            isBigScreen ? 'w-[820px]' : 'w-[650px]'
+            'glass-thick fixed bottom-4 left-0 right-0 z-[1001] mx-auto overflow-hidden rounded-[22px] p-2 outline-none',
+            isBigScreen ? 'w-[836px]' : 'w-[666px]'
           )}
         >
-          {/* header */}
-          <div className="flex justify-end px-3 py-1">
-            <div
-              className="flex h-[20px] w-[20px] cursor-pointer items-center justify-center rounded text-neutral-600 hover:bg-neutral-300 hover:text-white"
+          <Drawer.Title className="sr-only">{t('menu.keyboard')}</Drawer.Title>
+          <div className="flex justify-end pb-1">
+            <button
+              type="button"
+              className="toolbar-button"
+              aria-label={t('keyboard.hide')}
+              title={t('keyboard.hide')}
               onClick={() => setIsKeyboardOpen(false)}
             >
               <XIcon size={18} />
-            </div>
+            </button>
           </div>
-
-          <div className="h-px flex-shrink-0 border-b bg-neutral-300" />
 
           <div data-vaul-no-drag className="keyboardContainer w-full">
             {/* main keyboard */}

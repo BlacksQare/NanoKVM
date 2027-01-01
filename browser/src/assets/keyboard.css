@@ -1,9 +1,7 @@
 .keyboardContainer {
   display: flex;
-  background-color: #e5e5e5;
   justify-content: center;
   margin: 0 auto;
-  border-radius: 0 5px;
 }
 
 .simple-keyboard.hg-theme-default {
@@ -31,12 +29,28 @@
   background: none;
 }
 
+/* One surface of glass: the keys are plain fills on it */
+.keyboardContainer .hg-theme-default .hg-button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--label);
+}
+
+.keyboardContainer .hg-theme-default .hg-button:hover {
+  background: var(--fill-hover);
+}
+
+.keyboardContainer .hg-theme-default .hg-button.hg-activeButton {
+  background: var(--selected);
+}
+
 .simple-keyboard .hg-button.selectedButton {
-  background: rgba(5, 25, 70, 0.53);
+  background: var(--selected);
   color: white;
 }
 
-.simple-keyboard .hg-button.emptySpace {
+.keyboardContainer .hg-theme-default .hg-button.emptySpace {
   pointer-events: none;
   background: none;
   border: none;
@@ -93,9 +107,9 @@
   width: 350px;
 }
 
-.simple-keyboard .hg-highlight {
-  background: rgb(37 99 235);
-  border-bottom: 1px solid #2563eb;
+.keyboardContainer .hg-theme-default .hg-button.hg-highlight {
+  background: var(--accent-fill);
+  border-bottom-color: transparent;
   box-shadow:
     0 1px 3px 0 rgb(37 99 235 / 0.1),
     0 1px 2px -1px rgb(37 99 235 / 0.1);

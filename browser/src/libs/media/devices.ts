@@ -1,4 +1,4 @@
-import type { AudioPreference } from '@/types.ts';
+import type { AudioPreference, SavedVideoDevice } from '@/types.ts';
 
 // Names used by the NanoKVM-USB capture chip and similar HDMI grabbers.
 const CAPTURE_AUDIO_PATTERN =
@@ -46,6 +46,17 @@ export function matchAudioInput(
   }
 
   return onlyOne(audioInputs.filter(looksLikeCapture));
+}
+
+/** Ids change when site data is cleared, so fall back to the name if it is unambiguous. */
+export function findSavedVideoInput(
+  saved: SavedVideoDevice,
+  videoInputs: MediaDeviceInfo[]
+): MediaDeviceInfo | undefined {
+  return (
+    videoInputs.find((d) => d.deviceId === saved.id) ??
+    onlyOne(videoInputs.filter((d) => saved.label && d.label === saved.label))
+  );
 }
 
 export function pickAudioInput(

@@ -65,6 +65,8 @@ export class SerialPort {
     this.releaseReader();
     this.releaseWriter();
 
+    // Without this the same port cannot be opened again after it is plugged back in
+    this.instance.close().catch(() => {});
     this.instance = null;
 
     if (this.onDisconnect) {

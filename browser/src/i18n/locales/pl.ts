@@ -1,38 +1,35 @@
 const pl = {
   translation: {
     serial: {
-      notSupported:
-        'Przeglądarka nie obsługuje portu szeregowego. Proszę użyć przeglądarki Chrome (desktop) aby włączyć obsługę myszy i klawiatury.',
-      failed: 'Nie udało połączyć się z portem szeregowym. Spróbuj ponownie.'
+      notSupported: 'Ta przeglądarka nie obsługuje klawiatury i myszy. Użyj Chrome na komputerze.',
+      failed:
+        'Nie udało się otworzyć portu. Zamknij inne aplikacje, które go używają, i wybierz go ponownie.'
     },
     camera: {
-      tip: 'Oczekiwanie na autoryzację...',
-      denied: 'Brak uprawnień',
       authorize:
-        'Zdalny pulpit wymaga uprawnienia dostępu do kamery. Zezwól na dostęp do kamery w ustawieniach przeglądarki.',
-      failed: 'Nie udało połączyć się z kamerą. Spróbuj ponownie.'
-    },
-    modal: {
-      title: 'Wybierz urządzenie USB',
-      selectVideo: 'Wybierz urządzenie wejścia wideo',
-      selectSerial: 'Wybierz urządzenie portu szeregowego'
+        'Dostęp do kamery jest zablokowany. Zezwól na niego ikoną po lewej stronie paska adresu i spróbuj ponownie.',
+      failed:
+        'Nie udało się otworzyć urządzenia wideo. Zamknij inne aplikacje, które go używają, i wybierz je ponownie.'
     },
     menu: {
-      serial: 'Port szeregowy',
       keyboard: 'Klawiatura',
       mouse: 'Mysz'
     },
     video: {
       resolution: 'Rozdzielczość',
-      customResolution: 'Niestandardowa',
-      device: 'Urządzenie',
+      customResolution: 'Dodaj własną',
       custom: {
-        title: 'Niestandardowa rozdzielczość',
         width: 'Szerokość',
         height: 'Wysokość',
-        confirm: 'Ok',
-        cancel: 'Anuluj'
-      }
+        add: 'Dodaj',
+        remove: 'Usuń własne'
+      },
+      title: 'Ekran',
+      scale: 'Skala',
+      rotation: 'Obrót',
+      fit: 'Dopasuj',
+      stretch: 'Rozciągnij',
+      crop: 'Przytnij do szerokości'
     },
     audio: {
       tip: 'Wskazówka',
@@ -50,16 +47,24 @@ const pl = {
           'Chrome nie widzi żadnych wejść audio. Podłącz urządzenie ponownie albo całkowicie zamknij i uruchom Chrome.',
         notFound: 'Nie rozpoznano wejścia audio urządzenia przechwytującego. Wybierz je poniżej.',
         failed: 'Nie udało się otworzyć wejścia audio.'
-      }
+      },
+      title: 'Dźwięk'
     },
     keyboard: {
       paste: 'Wklej',
-      virtualKeyboard: 'Klawiatura',
       shortcut: {
-        ctrlAltDel: 'Ctrl + Alt + Delete',
-        ctrlD: 'Ctrl + D',
-        winTab: 'Win + Tab'
-      }
+        title: 'Skróty',
+        custom: 'Dodaj',
+        capture: 'Kliknij tutaj i naciśnij skrót',
+        clear: 'Wyczyść',
+        save: 'Zapisz',
+        delete: 'Usuń skrót',
+        captureTips:
+          'Przechwytywanie klawiszy systemowych (np. klawisza Windows) wymaga pełnego ekranu.',
+        enterFullScreen: 'Przełącz pełny ekran.'
+      },
+      hide: 'Ukryj klawiaturę',
+      onScreen: 'Ekranowa'
     },
     mouse: {
       cursor: {
@@ -69,27 +74,74 @@ const pl = {
         cell: 'Zaznacz',
         hide: 'Ukryj'
       },
-      mode: 'Tryb myszy',
-      absolute: 'Tryb absolutny',
-      relative: 'Tryb względny',
-      direction: 'Kierunek kółka przewijania',
-      scrollUp: 'Przewijanie w górę',
-      scrollDown: 'Przewijanie w dół',
-      speed: 'Szybkość kółka',
+      mode: 'Tryb',
+      direction: 'Kierunek przewijania',
+      scrollUp: 'W górę',
+      scrollDown: 'W dół',
+      speed: 'Szybkość przewijania',
       fast: 'Szybko',
       slow: 'Powoli',
-      requestPointer:
-        'Użycie trybu względnego. Proszę kliknij na pulpicie aby aktywować wskaźnik myszy.'
+      requestPointer: 'Tryb względny. Kliknij obraz, aby przejąć wskaźnik myszy.',
+      absoluteShort: 'Absolutny',
+      relativeShort: 'Względny',
+      jiggler: {
+        title: 'Poruszanie myszą'
+      }
     },
     settings: {
       language: 'Język',
-      document: 'Dokumentacja'
+      document: 'Otwórz dokumentację',
+      title: 'Ustawienia'
     },
     pwa: {
       install: 'Zainstaluj aplikację',
       updateAvailable: 'Dostępna jest nowa wersja. Aktualizacja rozłączy bieżącą sesję.',
       update: 'Aktualizuj',
       later: 'Później'
+    },
+    toolbar: {
+      title: 'Pasek narzędzi',
+      show: 'Pokaż pasek narzędzi',
+      pin: 'Zawsze pokazuj pasek narzędzi',
+      fullscreen: 'Pełny ekran',
+      exitFullscreen: 'Zamknij pełny ekran'
+    },
+    connect: {
+      title: 'Połącz z komputerem',
+      choose: 'Wybierz urządzenia raz. Zostaną zapamiętane na przyszłość.',
+      waitingTitle: 'Oczekiwanie na urządzenie',
+      waiting: 'Podłącz NanoKVM-USB, a połączy się samo.',
+      permission: 'Chrome widzi NanoKVM-USB jako kamerę, dlatego obraz wymaga dostępu do kamery.',
+      allowCamera: 'Zezwól na dostęp do kamery',
+      thisComputer: 'Ten komputer',
+      otherComputer: 'Drugi komputer'
+    },
+    devices: {
+      title: 'Urządzenia',
+      video: 'Obraz',
+      control: 'Klawiatura i mysz',
+      chooseVideo: 'Wybierz urządzenie wideo',
+      choosePort: 'Wybierz port szeregowy',
+      noVideo: 'Nie znaleziono urządzeń wideo',
+      connected: 'Połączono',
+      change: 'Zmień',
+      autoConnect: 'Łącz automatycznie',
+      disconnect: 'Rozłącz'
+    },
+    control: {
+      missing: 'Klawiatura i mysz nie są połączone.',
+      forgotten: 'Chrome wymaga ponownego wyboru portu.',
+      connect: 'Połącz',
+      why: 'Dlaczego?',
+      helpTitle: 'Zapamiętanie portu w Chrome',
+      help: 'Chrome na Linuksie po zamknięciu zapomina porty szeregowe bez numeru seryjnego. To polecenie na stałe zezwala tej stronie na używanie Twojego urządzenia:',
+      helpAfter:
+        'Uruchom je w terminalu, a potem uruchom ponownie Chrome. Chrome pokaże wtedy, że jest zarządzany przez organizację; chodzi o ten plik.',
+      copy: 'Kopiuj polecenie'
+    },
+    recorder: {
+      start: 'Nagraj obraz',
+      stop: 'Zatrzymaj nagrywanie'
     }
   }
 };

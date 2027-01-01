@@ -1,4 +1,3 @@
-import { Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
@@ -35,15 +34,15 @@ export const UpdatePrompt = () => {
   if (!needRefresh) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[2000] max-w-[320px] space-y-3 rounded-lg bg-neutral-800 p-4 text-sm text-white shadow-lg">
+    <div className="glass-thick fixed bottom-6 right-6 z-[2000] max-w-[320px] space-y-4 rounded-[22px] p-4">
       <div>{t('pwa.updateAvailable')}</div>
       <div className="flex justify-end space-x-2">
-        <Button size="small" onClick={() => setNeedRefresh(false)}>
+        <button type="button" className="button" onClick={() => setNeedRefresh(false)}>
           {t('pwa.later')}
-        </Button>
-        <Button size="small" type="primary" onClick={update}>
+        </button>
+        <button type="button" className="button button-prominent" onClick={update}>
           {t('pwa.update')}
-        </Button>
+        </button>
       </div>
     </div>
   );

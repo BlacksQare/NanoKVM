@@ -4,11 +4,10 @@ import { useAtom, useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import { MouseRelativeEvent } from '@/components/mouse/types.ts';
-import { scrollDirectionAtom, scrollIntervalAtom } from '@/jotai/mouse.ts';
+import { mouseLockModeAtom, scrollDirectionAtom, scrollIntervalAtom } from '@/jotai/mouse.ts';
 import { device } from '@/libs/device';
 import { MouseReportRelative } from '@/libs/mouse';
 import { mouseJiggler } from '@/libs/mouse-jiggler';
-import { mouseLockModeAtom } from '@/jotai/mouse.ts';
 
 export const Relative = () => {
   const { t } = useTranslation();
@@ -62,11 +61,11 @@ export const Relative = () => {
 
       const x = e.movementX || 0;
       const y = e.movementY || 0;
-      
+
       if (x === 0 && y === 0) return;
 
-      // USB HID reports require integers. 
-      // Math.trunc ensures we drop any sub-pixel floating point values 
+      // USB HID reports require integers.
+      // Math.trunc ensures we drop any sub-pixel floating point values
       // that Wayland/browsers sometimes generate under fractional scaling.
       const deltaX = Math.trunc(x);
       const deltaY = Math.trunc(y);
