@@ -62,8 +62,7 @@ const zh_tw = {
     },
     settings: {
       language: '語言',
-      document: '文件',
-      download: '下載'
+      document: '文件'
     }
   }
 };

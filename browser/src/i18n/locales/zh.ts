@@ -40,7 +40,17 @@ const zh = {
       permission:
         '网页需要麦克风权限来获取 USB 设备的音频信号。因为电脑系统会将 USB 音频输入设备识别为麦克风，而非扬声器。\n\n此操作仅用于设备连接，不会录制任何声音。',
       viewDoc: '查看文档。',
-      ok: '确定'
+      ok: '确定',
+      auto: '自动',
+      off: '关闭',
+      status: {
+        active: '已连接',
+        off: '音频已关闭。',
+        noPermission: '缺少麦克风权限。',
+        noInputs: 'Chrome 未检测到音频输入设备。请重新连接设备，或完全退出并重启 Chrome。',
+        notFound: '无法识别采集设备的音频输入，请在下方选择。',
+        failed: '无法打开音频输入设备。'
+      }
     },
     keyboard: {
       paste: '粘贴',
@@ -81,8 +91,13 @@ const zh = {
     },
     settings: {
       language: '语言',
-      document: '文档',
-      download: '下载'
+      document: '文档'
+    },
+    pwa: {
+      install: '安装应用',
+      updateAvailable: '有新版本可用。更新将断开当前会话。',
+      update: '更新',
+      later: '稍后'
     }
   }
 };

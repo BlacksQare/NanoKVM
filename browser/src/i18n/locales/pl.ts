@@ -34,6 +34,24 @@ const pl = {
         cancel: 'Anuluj'
       }
     },
+    audio: {
+      tip: 'Wskazówka',
+      permission:
+        'Połączenie z urządzeniem audio USB wymaga dostępu do mikrofonu, ponieważ system operacyjny traktuje wejścia USB jako mikrofony.\n\nUprawnienie służy wyłącznie do połączenia z urządzeniem i nie włącza nagrywania dźwięku.',
+      viewDoc: 'Zobacz dokumentację.',
+      ok: 'Ok',
+      auto: 'Automatycznie',
+      off: 'Wyłączony',
+      status: {
+        active: 'Połączono',
+        off: 'Dźwięk jest wyłączony.',
+        noPermission: 'Brak uprawnienia do mikrofonu.',
+        noInputs:
+          'Chrome nie widzi żadnych wejść audio. Podłącz urządzenie ponownie albo całkowicie zamknij i uruchom Chrome.',
+        notFound: 'Nie rozpoznano wejścia audio urządzenia przechwytującego. Wybierz je poniżej.',
+        failed: 'Nie udało się otworzyć wejścia audio.'
+      }
+    },
     keyboard: {
       paste: 'Wklej',
       virtualKeyboard: 'Klawiatura',
@@ -65,8 +83,13 @@ const pl = {
     },
     settings: {
       language: 'Język',
-      document: 'Dokumentacja',
-      download: 'Pobieranie'
+      document: 'Dokumentacja'
+    },
+    pwa: {
+      install: 'Zainstaluj aplikację',
+      updateAvailable: 'Dostępna jest nowa wersja. Aktualizacja rozłączy bieżącą sesję.',
+      update: 'Aktualizuj',
+      later: 'Później'
     }
   }
 };

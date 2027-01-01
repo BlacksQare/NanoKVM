@@ -41,29 +41,37 @@ NanoKVM-USB captures HDMI video signals and transmits them to the host via USB 3
 
 > **Note:** For the best experience, please use a USB 3.0 cable to connect the device.
 
-## Resources
+## Web Application
 
-We offer two versions of the application: [Browser](https://github.com/sipeed/NanoKVM-USB/tree/main/browser) and [Desktop](https://github.com/sipeed/NanoKVM-USB/tree/main/desktop). Both are available on the [Releases page](https://github.com/sipeed/NanoKVM-USB/releases).
+This repository contains the web application only, in [`browser`](browser). It needs desktop Chrome (or another Chromium-based browser).
 
-### Browser Version
+### Deployment
 
-Access our online service at [usbkvm.sipeed.com](https://usbkvm.sipeed.com).
+Run `docker-compose up -d` and open `http://localhost:9000`, or build and serve it yourself as described in the [browser README](browser/README.md).
 
-For self-deployment, download the `NanoKVM-USB-xxx-browser.zip` and serve it. Refer to the [Deployment Guide](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_USB/development.html) for details. If you are using Docker, simply run `docker-compose up -d`.
+> Camera, microphone, serial port and installation only work in a secure context: serve the application from `localhost` or over HTTPS.
 
+### Install as an app
 
-> Please use the desktop Chrome browser.
+The application is a PWA. Use the install icon in Chrome's address bar, or **Settings → Install app** in the menu bar. Once installed it opens in its own window and starts offline. When a new version is deployed the app offers to update; it never reloads by itself, because that would end the current session.
 
-### Desktop Version
+### Linux serial port permission
 
-Download the appropriate package for your operating system and install it.
+If connecting to the serial port fails with a permission error, run the command for your system, then log out and log back in.
 
-> For Linux users, a permission error may occur when connecting to the serial port.  
-> To resolve this run the commands below matching your system, then log out and log back in or restart your system.
-> #### Debian
-> `sudo usermod -a -G dialout $USER`
-> #### Arch
-> `sudo usermod -a -G uucp $USER`
+* Debian: `sudo usermod -a -G dialout $USER`
+* Arch: `sudo usermod -a -G uucp $USER`
+
+### No audio
+
+The speaker icon in the menu bar is amber when audio is not connected. Click it to see the reason, to select the audio input, and to see the incoming level:
+
+* **The level moves but nothing is heard:** the problem is on the output side. Check the volume of Chrome in the system mixer and the selected output device.
+* **The level does not move:** the capture device delivers silence. On the controlled computer, select the HDMI output as the sound output. On this computer, check that the input is not muted in the system sound settings.
+* **No audio inputs are reported:** quit Chrome completely and start it again. Chrome can lose its audio inputs when PipeWire or PulseAudio restarts.
+
+On Linux, `pactl list short sources` shows whether the system itself sees the audio input. If it is missing, check that the profile of the card is not set to *Off*.
+
 ## Where to Buy
 
 * [AliExpress Store]() (To be released)

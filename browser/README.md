@@ -23,7 +23,7 @@ pnpm dev
 ### Deploy in Docker
 
 ```shell
-git clone https://github.com/sipeed/NanoKVM-USB.git
+git clone https://github.com/BlacksQare/NanoKVM-USB.git
 cd NanoKVM-USB
 docker-compose up -d
 ```

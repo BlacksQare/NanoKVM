@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { resolutionAtom, videoDeviceIdAtom, videoStateAtom } from '@/jotai/device.ts';
 import { camera } from '@/libs/media/camera';
+import { listInputs } from '@/libs/media/devices.ts';
 import * as storage from '@/libs/storage';
-import type { MediaDevice } from '@/types';
 
 type VideoProps = {
   setErrMsg: (msg: string) => void;
@@ -19,7 +19,7 @@ export const Video = ({ setErrMsg }: VideoProps) => {
   const [videoDeviceId, setVideoDeviceId] = useAtom(videoDeviceIdAtom);
   const [videoState, setVideoState] = useAtom(videoStateAtom);
 
-  const [devices, setDevices] = useState<MediaDevice[]>([]);
+  const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
 
   useEffect(() => {
     getDevices();
@@ -27,30 +27,7 @@ export const Video = ({ setErrMsg }: VideoProps) => {
 
   async function getDevices() {
     try {
-      const allDevices = await navigator.mediaDevices.enumerateDevices();
-      const videoDevices = allDevices.filter((device) => device.kind === 'videoinput');
-      const audioDevices = allDevices.filter((device) => device.kind === 'audioinput');
-
-      const mediaDevices = videoDevices.map((videoDevice) => {
-        const device: MediaDevice = {
-          videoId: videoDevice.deviceId,
-          videoName: videoDevice.label
-        };
-
-        if (videoDevice.groupId) {
-          const matchedAudioDevice = audioDevices.find(
-            (audioDevice) => audioDevice.groupId === videoDevice.groupId
-          );
-          if (matchedAudioDevice) {
-            device.audioId = matchedAudioDevice.deviceId;
-            device.audioName = matchedAudioDevice.label;
-          }
-        }
-
-        return device;
-      });
-
-      setDevices(mediaDevices);
+      setDevices(await listInputs('videoinput'));
     } catch (err) {
       console.log(err);
       setErrMsg(t('camera.failed'));
@@ -65,19 +42,16 @@ export const Video = ({ setErrMsg }: VideoProps) => {
       return;
     }
 
-    const device = devices.find((d) => d.videoId === videoId);
-    if (!device) {
-      return;
-    }
-
     setVideoState('connecting');
     setErrMsg('');
 
     try {
-      await camera.open(videoId, resolution.width, resolution.height, device.audioId);
+      await camera.open(videoId, resolution.width, resolution.height);
     } catch (err) {
       console.log(err);
       setErrMsg(t('camera.failed'));
+      setVideoState('disconnected');
+      return;
     }
 
     const video = document.getElementById('video') as HTMLVideoElement;
@@ -96,8 +70,8 @@ export const Video = ({ setErrMsg }: VideoProps) => {
       style={{ width: 250 }}
       options={devices}
       fieldNames={{
-        value: 'videoId',
-        label: 'videoName'
+        value: 'deviceId',
+        label: 'label'
       }}
       allowClear={true}
       loading={videoState === 'connecting'}

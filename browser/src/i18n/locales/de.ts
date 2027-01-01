@@ -67,8 +67,7 @@ const de = {
     },
     settings: {
       language: 'Sprache',
-      document: 'Dokument',
-      download: 'Download'
+      document: 'Dokument'
     }
   }
 };

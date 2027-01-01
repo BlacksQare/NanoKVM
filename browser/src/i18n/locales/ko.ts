@@ -65,8 +65,7 @@ const ko = {
     },
     settings: {
       language: '언어',
-      document: '문서',
-      download: '다운로드'
+      document: '문서'
     }
   }
 };

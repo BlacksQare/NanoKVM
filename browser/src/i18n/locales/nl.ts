@@ -64,8 +64,7 @@ const nl = {
     },
     settings: {
       language: 'Taal',
-      document: 'Document',
-      download: 'Download'
+      document: 'Document'
     }
   }
 };

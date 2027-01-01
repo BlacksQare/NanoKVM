@@ -64,8 +64,7 @@ const be = {
     },
     settings: {
       language: 'Taal',
-      document: 'Document',
-      download: 'Download'
+      document: 'Document'
     }
   }
 };

@@ -65,8 +65,7 @@ const pt_br = {
     },
     settings: {
       language: 'Linguagem',
-      document: 'Documentação',
-      download: 'Download'
+      document: 'Documentação'
     }
   }
 };

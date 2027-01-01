@@ -1,7 +1,8 @@
-import type { Resolution, Rotation } from '@/types';
+import type { AudioPreference, Resolution, Rotation } from '@/types';
 
 const LANGUAGE_KEY = 'nanokvm-usb-language';
 const VIDEO_DEVICE_ID_KEY = 'nanokvm-usb-video-device-id';
+const AUDIO_PREFERENCE_KEY = 'nanokvm-usb-audio-preference';
 const VIDEO_RESOLUTION_KEY = 'nanokvm-usb-video-resolution';
 const CUSTOM_RESOLUTION_KEY = 'nanokvm-usb-custom-resolution';
 const VIDEO_SCALE_KEY = 'nanokvm-usb-video-scale';
@@ -28,6 +29,16 @@ export function setVideoDevice(id: string) {
 
 export function getVideoDevice() {
   return localStorage.getItem(VIDEO_DEVICE_ID_KEY);
+}
+
+export function getAudioPreference(): AudioPreference {
+  const preference = localStorage.getItem(AUDIO_PREFERENCE_KEY);
+  if (!preference) return { mode: 'auto' };
+  return window.JSON.parse(preference) as AudioPreference;
+}
+
+export function setAudioPreference(preference: AudioPreference): void {
+  localStorage.setItem(AUDIO_PREFERENCE_KEY, window.JSON.stringify(preference));
 }
 
 export function setVideoResolution(width: number, height: number) {

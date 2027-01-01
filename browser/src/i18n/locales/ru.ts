@@ -68,8 +68,7 @@ const ru = {
     },
     settings: {
       language: 'Язык приложения',
-      document: 'Документация',
-      download: 'Загрузить'
+      document: 'Документация'
     }
   }
 };

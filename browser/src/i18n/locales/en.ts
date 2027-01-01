@@ -42,7 +42,18 @@ const en = {
       permission:
         'Microphone access is required to connect your USB audio device. The operating system classifies USB inputs as microphones, so this permission is necessary.\n\nThis action is solely for device connectivity and does not enable audio recording.',
       viewDoc: 'View document.',
-      ok: 'Ok'
+      ok: 'Ok',
+      auto: 'Automatic',
+      off: 'Off',
+      status: {
+        active: 'Connected',
+        off: 'Audio is off.',
+        noPermission: 'Microphone permission is missing.',
+        noInputs:
+          'Chrome reports no audio inputs. Reconnect the device, or quit Chrome completely and start it again.',
+        notFound: 'The audio input of the capture device was not recognized. Select it below.',
+        failed: 'The audio input could not be opened.'
+      }
     },
     keyboard: {
       paste: 'Paste',
@@ -84,8 +95,13 @@ const en = {
     },
     settings: {
       language: 'Language',
-      document: 'Document',
-      download: 'Download'
+      document: 'Document'
+    },
+    pwa: {
+      install: 'Install app',
+      updateAvailable: 'A new version is available. Updating disconnects the current session.',
+      update: 'Update',
+      later: 'Later'
     }
   }
 };

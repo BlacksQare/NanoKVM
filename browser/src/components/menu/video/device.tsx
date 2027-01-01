@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 
 import { resolutionAtom, videoDeviceIdAtom } from '@/jotai/device.ts';
 import { camera } from '@/libs/media/camera';
+import { listInputs } from '@/libs/media/devices.ts';
 import * as storage from '@/libs/storage';
-import type { MediaDevice } from '@/types';
 
 export const Device = () => {
   const { t } = useTranslation();
@@ -16,7 +16,7 @@ export const Device = () => {
   const resolution = useAtomValue(resolutionAtom);
   const [videoDeviceId, setVideoDeviceId] = useAtom(videoDeviceIdAtom);
 
-  const [devices, setDevices] = useState<MediaDevice[]>([]);
+  const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -25,48 +25,25 @@ export const Device = () => {
 
   async function getDevices() {
     try {
-      const allDevices = await navigator.mediaDevices.enumerateDevices();
-      const videoDevices = allDevices.filter((device) => device.kind === 'videoinput');
-      const audioDevices = allDevices.filter((device) => device.kind === 'audioinput');
-
-      const mediaDevices = videoDevices.map((videoDevice) => {
-        const device: MediaDevice = {
-          videoId: videoDevice.deviceId,
-          videoName: videoDevice.label
-        };
-
-        if (videoDevice.groupId) {
-          const matchedAudioDevice = audioDevices.find(
-            (audioDevice) => audioDevice.groupId === videoDevice.groupId
-          );
-          if (matchedAudioDevice) {
-            device.audioId = matchedAudioDevice.deviceId;
-            device.audioName = matchedAudioDevice.label;
-          }
-        }
-
-        return device;
-      });
-
-      setDevices(mediaDevices);
+      setDevices(await listInputs('videoinput'));
     } catch (err) {
       console.log(err);
     }
   }
 
-  async function selectDevice(device: MediaDevice) {
+  async function selectDevice(device: MediaDeviceInfo) {
     if (isLoading) return;
     setIsLoading(true);
 
     try {
-      await camera.open(device.videoId, resolution.width, resolution.height, device.audioId);
+      await camera.open(device.deviceId, resolution.width, resolution.height);
 
       const video = document.getElementById('video') as HTMLVideoElement;
       if (!video) return;
       video.srcObject = camera.getStream();
 
-      setVideoDeviceId(device.videoId);
-      storage.setVideoDevice(device.videoId);
+      setVideoDeviceId(device.deviceId);
+      storage.setVideoDevice(device.deviceId);
     } finally {
       setIsLoading(false);
     }
@@ -76,14 +53,14 @@ export const Device = () => {
     <>
       {devices.map((device) => (
         <div
-          key={device.videoId}
+          key={device.deviceId}
           className={clsx(
             'max-w-[320px] cursor-pointer truncate rounded px-2 py-1.5 hover:bg-neutral-700/60',
-            device.videoId === videoDeviceId ? 'text-blue-500' : 'text-white'
+            device.deviceId === videoDeviceId ? 'text-blue-500' : 'text-white'
           )}
           onClick={() => selectDevice(device)}
         >
-          {device.videoName}
+          {device.label}
         </div>
       ))}
     </>
