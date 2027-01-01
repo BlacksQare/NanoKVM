@@ -14,13 +14,16 @@ const SMOOTH_FRAME_RATE = 50;
 const DEFAULT_FRAME_RATE = 60;
 
 /**
- * Open a video device in its best mode: the highest resolution that is still smooth. A device can
- * offer 4K at 30 fps and 1080p at 60 fps, and `ideal` constraints alone do not say which one wins.
+ * Open a video device in the mode that looks best: the highest resolution that is useful on this
+ * screen and still smooth. 4K at 60 fps does not fit through USB 3.0 uncompressed, so on a smaller
+ * screen it only costs sharpness.
  */
 export async function openBestVideo(deviceId: string): Promise<MediaStream> {
   const { width, height, frameRate } = await getLimits(deviceId);
 
-  const candidates = RESOLUTIONS.filter((r) => r.width <= width && r.height <= height);
+  const candidates = RESOLUTIONS.filter(
+    (r) => r.width <= width && r.height <= height && isUsefulOnScreen(r)
+  );
   for (const resolution of candidates) {
     try {
       return await openVideo(
@@ -35,12 +38,21 @@ export async function openBestVideo(deviceId: string): Promise<MediaStream> {
   }
 
   // Nothing is smooth, so take the highest resolution
-  const [largest = RESOLUTIONS[0]] = candidates;
+  const [largest = { width, height }] = candidates;
   return openVideo(
     deviceId,
     { width: { ideal: largest.width }, height: { ideal: largest.height } },
     { ideal: frameRate }
   );
+}
+
+function isUsefulOnScreen({ width, height }: Resolution): boolean {
+  // The controlled computer is offered 1080p and 4K only. 1440p is a 4K picture that was scaled.
+  if (height === 1440) return false;
+  if (height <= 1080) return true;
+
+  const { screen, devicePixelRatio } = window;
+  return screen.width * devicePixelRatio >= width && screen.height * devicePixelRatio >= height;
 }
 
 /** Open a video device in the supported mode that is closest to a resolution. */

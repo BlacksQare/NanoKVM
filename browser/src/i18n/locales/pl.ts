@@ -16,7 +16,7 @@ const pl = {
       mouse: 'Mysz'
     },
     video: {
-      best: 'Najlepsza dostępna',
+      best: 'Automatyczna',
       receiving: 'Odbierane: {{size}}, {{rate}} kl./s',
       resolution: 'Rozdzielczość',
       customResolution: 'Dodaj własną',

@@ -63,9 +63,9 @@ Chrome on Linux forgets serial ports that report no USB serial number when it is
 
 ### Picture quality
 
-**Display → Resolution → Best Available** is the default. It uses the highest resolution that the device offers at 50 fps or more, which is 4K at 60 fps on the Pro model. The line below it shows the resolution and frame rate that really arrive.
+**Display → Resolution → Automatic** is the default. It uses 4K at 60 fps if the device offers it and this screen can show it, and otherwise 1080p at 60 fps. The line below it shows the resolution and frame rate that really arrive.
 
-If 4K at 60 fps is not reached, connect the device directly to a USB 3 port with a USB 3 cable, and check that the controlled computer itself sends 4K at 60 Hz. If the resolution is right but the frame rate is low, decoding may be too slow on this computer: turn on hardware acceleration in Chrome, or choose a lower resolution.
+Set the controlled computer to the same resolution, so that nothing is scaled. The 4K model offers it 1080p and 4K only: 1440p is a 4K picture that was scaled down. 4K at 60 fps does not fit through USB 3.0 uncompressed, so text can look better in 1080p. If the frame rate is low, use a USB 3 port and cable, or turn on hardware acceleration in Chrome.
 
 ### Linux serial port permission
 
