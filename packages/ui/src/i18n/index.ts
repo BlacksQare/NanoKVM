@@ -2,7 +2,8 @@ import i18n from 'i18next'
 import type { Resource } from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-import { getLanguage } from '../libs/storage'
+import { getBrowser } from '@/libs/browser'
+import { getLanguage } from '@/libs/storage'
 
 function getResources(): Resource {
   const resources: Resource = {}
@@ -45,7 +46,8 @@ i18n
     lng,
     fallbackLng: 'en',
     interpolation: {
-      escapeValue: false
+      escapeValue: false,
+      defaultVariables: { browser: getBrowser().name }
     }
   })
   .then()

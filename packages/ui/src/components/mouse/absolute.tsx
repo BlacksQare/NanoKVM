@@ -5,6 +5,7 @@ import { useMediaQuery } from 'react-responsive'
 import { createInitialTouchState, createTouchHandlers } from '@/components/mouse/touchpad.ts'
 import { MouseAbsoluteEvent } from '@/components/mouse/types.ts'
 import { scrollDirectionAtom, scrollIntervalAtom } from '@/jotai/mouse.ts'
+import { toFraction } from '@/libs/media/picture.ts'
 import { MouseAbsoluteRelative } from '@/libs/mouse'
 import { mouseJiggler } from '@/libs/mouse-jiggler'
 import { getDevice } from '@/services'
@@ -89,40 +90,7 @@ export const Absolute = () => {
 
     // Calculate mouse coordinate
     function getCoordinate(event: { clientX: number; clientY: number }): { x: number; y: number } {
-      const rect = screen.getBoundingClientRect()
-
-      const clientX = event.clientX
-      const clientY = event.clientY
-
-      // Capture mode renders a <canvas> (no videoWidth); fall back to its
-      // backing-buffer size so letterboxing is still accounted for.
-      const iw = screen.videoWidth || screen.width
-      const ih = screen.videoHeight || screen.height
-      if (!iw || !ih) {
-        const x = (clientX - rect.left) / rect.width
-        const y = (clientY - rect.top) / rect.height
-        return { x, y }
-      }
-
-      const videoRatio = iw / ih
-      const elementRatio = rect.width / rect.height
-
-      let renderedWidth = rect.width
-      let renderedHeight = rect.height
-      let offsetX = 0
-      let offsetY = 0
-
-      if (videoRatio > elementRatio) {
-        renderedHeight = rect.width / videoRatio
-        offsetY = (rect.height - renderedHeight) / 2
-      } else {
-        renderedWidth = rect.height * videoRatio
-        offsetX = (rect.width - renderedWidth) / 2
-      }
-
-      const x = (clientX - rect.left - offsetX) / renderedWidth
-      const y = (clientY - rect.top - offsetY) / renderedHeight
-      return { x, y }
+      return toFraction(screen, { x: event.clientX, y: event.clientY })
     }
 
     return () => {

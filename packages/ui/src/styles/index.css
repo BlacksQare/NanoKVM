@@ -1,26 +1,415 @@
 /*
- * Tailwind v4 入口：必须显式 @source 声明共享包与两个 app 的源码目录，
- * 否则这些目录里的类名会被 Tailwind 的内容检测裁掉。
- *
- * 层顺序必须在 @import 'tailwindcss' 之前声明：Tailwind 自己会先输出
- * `@layer theme, base, components, utilities;`，之后再声明新层 antd
- * 只会被追加到 utilities 后面，导致 antd 覆盖所有 Tailwind 工具类
- * （表现为弹窗元素间距/颜色失效）。先声明完整顺序，antd 才会排在
- * utilities 之前。
+ * antd has to come before the utilities of Tailwind, or it would override them. The order must be
+ * declared first, because Tailwind declares its own layers.
  */
 @layer theme, base, components, antd, utilities;
 
 @import 'tailwindcss';
-@import './keyboard.css';
 
 @source '../../../../packages/ui/src';
-@source '../../../../packages/core/src';
 @source '../../../../apps/browser/src';
-@source '../../../../apps/desktop/src/renderer/src';
+
+/*
+ * Always dark: the app is a frame around live video, and the glass has to stay legible on top of
+ * whatever the other computer shows, including a plain white window.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --bg-cell: #1c1c1e;
+  --label: #ffffff;
+  --label-2: rgba(235, 235, 245, 0.78);
+  --separator: rgba(255, 255, 255, 0.14);
+  --fill: rgba(255, 255, 255, 0.12);
+  --fill-hover: rgba(255, 255, 255, 0.18);
+  --selected: rgba(255, 255, 255, 0.22);
+  --accent-fill: #0071ec;
+  --green: #30d158;
+  --orange: #ffb340;
+  --red: #ff6961;
+
+  --glass: rgba(28, 28, 32, 0.68);
+  --glass-thick: rgba(28, 28, 32, 0.88);
+  --glass-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.38), inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.24);
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
 html,
 body {
   padding: 0;
   margin: 0;
-  background: #000;
+  background: var(--bg);
+  color: var(--label);
+  font:
+    13px/18px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #5eb1ff;
+  outline-offset: 2px;
+}
+
+/* ---------- Liquid Glass: floating controls only ---------- */
+
+.glass {
+  background: var(--glass);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+
+/* More opaque, for surfaces with a lot of text */
+.glass-thick,
+.glass-popover.ant-popover .ant-popover-container,
+.ant-modal .ant-modal-container {
+  background: var(--glass-thick);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  backdrop-filter: blur(32px) saturate(1.5);
+}
+
+.glass-popover.ant-popover .ant-popover-container {
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.ant-modal .ant-modal-container {
+  border-radius: 26px;
+}
+
+.ant-modal .ant-modal-header {
+  background: none;
+}
+
+/* A filter on the parent would keep the glass from blurring what is behind it */
+.glass-popover.ant-popover,
+.ant-modal {
+  filter: none;
+  will-change: auto;
+}
+
+/* The field around the input shows its focus, and a dialog is not a control */
+.ant-input-affix-wrapper input:focus-visible,
+.ant-modal-container:focus-visible {
+  outline: none;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 22px;
+  transform: translateX(-50%);
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s ease-out,
+    visibility 0s;
+}
+
+/* `visibility` also stops the blur from being computed over the video */
+.toolbar[data-hidden='true'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, -60px) scale(0.94);
+  transition-delay: 0s, 0s, 0.35s;
+}
+
+.toolbar-handle {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  width: 180px;
+  height: 14px;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+  transform: translateX(-50%);
+}
+
+.toolbar-handle::after {
+  content: '';
+  width: 64px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.toolbar-handle[data-recording='true']::after {
+  background: var(--red);
+}
+
+.toolbar-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 17px;
+  background: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.toolbar-button:hover {
+  background: var(--fill);
+}
+
+.toolbar-button:active {
+  transform: scale(0.94);
+}
+
+.toolbar-button[aria-expanded='true'],
+.toolbar-button[aria-pressed='true'] {
+  background: var(--selected);
+}
+
+.toolbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  border-radius: 50%;
+  background: #1c1c20;
+  color: var(--orange);
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--separator);
+}
+
+/* ---------- Controls ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fill);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.button:hover {
+  background: var(--fill-hover);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.button-prominent,
+.button-prominent:hover {
+  background: var(--accent-fill);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.button-prominent:hover {
+  background: #0068d8;
+}
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+
+.segmented button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+}
+
+.segmented button:hover {
+  background: var(--fill);
+}
+
+.segmented button[aria-checked='true'] {
+  background: var(--selected);
+  font-weight: 600;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill-hover);
+  cursor: pointer;
+  transition: background 0.2s ease-out;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s var(--ease);
+}
+
+.switch[aria-checked='true'] {
+  background: var(--green);
+}
+
+.switch[aria-checked='true']::after {
+  transform: translateX(18px);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--fill);
+}
+
+.secondary {
+  color: var(--label-2);
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass: #1c1c20;
+    --glass-thick: #1c1c20;
+  }
+
+  .glass,
+  .glass-thick,
+  .glass-popover.ant-popover .ant-popover-container,
+  .ant-modal .ant-modal-container {
+    /* Also overrides the refraction that is set from JavaScript */
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: #ffffff;
+    --separator: rgba(255, 255, 255, 0.5);
+    --fill: rgba(255, 255, 255, 0.22);
+    --glass-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--fill);
+}
+
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: var(--accent-fill);
+}
+
+.area-selector {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+/* The shadow dims everything around the selected area */
+.area-selection {
+  position: fixed;
+  outline: 1.5px solid #fff;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
 }

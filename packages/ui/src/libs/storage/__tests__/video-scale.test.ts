@@ -49,11 +49,14 @@ describe('getVideoScale', () => {
     expect(getVideoScale()).toBe(1.5)
   })
 
+  it('keeps the modes for stretching and cropping, which are negative', () => {
+    setVideoScale(-2)
+
+    expect(getVideoScale()).toBe(-2)
+  })
+
   it('存有非法内容时返回 null', () => {
     localStorage.setItem(VIDEO_SCALE_KEY, 'auto')
-    expect(getVideoScale()).toBeNull()
-
-    localStorage.setItem(VIDEO_SCALE_KEY, '-1')
     expect(getVideoScale()).toBeNull()
   })
 })

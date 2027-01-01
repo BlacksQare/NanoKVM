@@ -76,4 +76,7 @@ export interface SerialTransport {
 
   /** 注册断连回调，返回取消注册函数 */
   onDisconnect(callback: () => void): () => void
+
+  /** A port that the page may already use was plugged in */
+  onConnect(callback: () => void): () => void
 }

@@ -24,6 +24,7 @@ function createTransport(overrides: Partial<SerialTransport> = {}): SerialTransp
       writes.push(data)
     },
     onDisconnect: () => () => {},
+    onConnect: () => () => {},
     ...overrides
   }
 

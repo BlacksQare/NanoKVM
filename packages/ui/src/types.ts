@@ -3,14 +3,12 @@ export type Resolution = {
   height: number
 }
 
+// 'auto' is the best mode that the device offers
+export type VideoMode = 'auto' | Resolution
+
 export type Rotation = 0 | 90 | 180 | 270
 
-export type MediaDevice = {
-  videoId: string
-  videoName: string
-  audioId?: string
-  audioName?: string
-}
+export type AudioPreference =
+  { mode: 'auto' } | { mode: 'off' } | { mode: 'device'; id: string; label: string }
 
-export type VideoState = 'disconnected' | 'connecting' | 'connected'
-export type SerialState = 'notSupported' | 'disconnected' | 'connecting' | 'connected'
+export type SavedVideoDevice = { id: string; label: string }

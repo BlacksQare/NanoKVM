@@ -1,10 +1,5 @@
 export type System = 'Windows' | 'macOS' | 'Linux' | 'Unknown'
 
-export interface BrowserInfo {
-  os: System
-  isChrome: boolean
-}
-
 export function getOperatingSystem(): System {
   if (typeof window === 'undefined') {
     return 'Unknown'
@@ -53,9 +48,25 @@ export function isChromeBrowser(): boolean {
   )
 }
 
-export function getBrowserInfo(): BrowserInfo {
-  return {
-    os: getOperatingSystem(),
-    isChrome: isChromeBrowser()
+type Browser = {
+  name: string
+  /** Where the browser reads policies on Linux */
+  policyDirectory: string
+}
+
+export function getBrowser(): Browser {
+  // @ts-expect-error userAgentData.brands
+  const brands: { brand: string }[] = navigator.userAgentData?.brands ?? []
+  const has = (name: string) => brands.some(({ brand }) => brand === name)
+
+  if ('brave' in navigator || has('Brave')) {
+    return { name: 'Brave', policyDirectory: '/etc/brave/policies/managed' }
   }
+  if (has('Microsoft Edge')) {
+    return { name: 'Edge', policyDirectory: '/etc/opt/edge/policies/managed' }
+  }
+  if (has('Chromium') && !has('Google Chrome')) {
+    return { name: 'Chromium', policyDirectory: '/etc/chromium/policies/managed' }
+  }
+  return { name: 'Chrome', policyDirectory: '/etc/opt/chrome/policies/managed' }
 }

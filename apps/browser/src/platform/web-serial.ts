@@ -16,8 +16,8 @@ type WebSerialPort = {
 type SerialApi = {
   requestPort: (options?: { filters?: SerialPortFilter[] }) => Promise<WebSerialPort>
   getPorts: () => Promise<WebSerialPort[]>
-  addEventListener: (type: 'disconnect', listener: (event: Event) => void) => void
-  removeEventListener: (type: 'disconnect', listener: (event: Event) => void) => void
+  addEventListener: (type: 'connect' | 'disconnect', listener: (event: Event) => void) => void
+  removeEventListener: (type: 'connect' | 'disconnect', listener: (event: Event) => void) => void
 }
 
 const READ_TIMEOUT = 500
@@ -175,6 +175,12 @@ export class WebSerialTransport implements SerialTransport {
     }
   }
 
+  onConnect(callback: () => void): () => void {
+    const serial = getSerialApi()
+    serial?.addEventListener('connect', callback)
+    return () => serial?.removeEventListener('connect', callback)
+  }
+
   async write(data: number[]): Promise<void> {
     if (!this.writer) {
       throw new Error('Serial port is not open')
@@ -288,6 +294,8 @@ export class WebSerialTransport implements SerialTransport {
 
     this.releaseReader()
     this.releaseWriter()
+    // Without this the same port cannot be opened again after it is plugged back in
+    this.instance.close().catch(() => {})
     this.instance = null
 
     const serial = getSerialApi()

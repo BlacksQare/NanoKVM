@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { message } from 'antd'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 import { useTranslation } from 'react-i18next'
 
 import { MouseRelativeEvent } from '@/components/mouse/types.ts'
-import { scrollDirectionAtom, scrollIntervalAtom } from '@/jotai/mouse.ts'
+import { mouseLockModeAtom, scrollDirectionAtom, scrollIntervalAtom } from '@/jotai/mouse.ts'
 import { MouseReportRelative } from '@/libs/mouse'
 import { mouseJiggler } from '@/libs/mouse-jiggler'
 import { getDevice } from '@/services'
@@ -18,6 +18,7 @@ export const Relative = () => {
 
   const mouseRef = useRef(new MouseReportRelative())
   const isLockedRef = useRef(false)
+  const setIsLocked = useSetAtom(mouseLockModeAtom)
   const lastScrollTimeRef = useRef(0)
   const hasShownMessageRef = useRef(false)
 
@@ -78,8 +79,9 @@ export const Relative = () => {
       const y = e.movementY || 0
       if (x === 0 && y === 0) return
 
-      const deltaX = Math.abs(x * window.devicePixelRatio) < 10 ? x * 2 : x
-      const deltaY = Math.abs(y * window.devicePixelRatio) < 10 ? y * 2 : y
+      // USB reports need integers, and Wayland sends fractions when the screen is scaled
+      const deltaX = Math.trunc(x)
+      const deltaY = Math.trunc(y)
 
       handleMouseEvent({ type: 'move', deltaX, deltaY })
     }
@@ -105,6 +107,7 @@ export const Relative = () => {
     // Pointer lock state change
     function handlePointerLockChange(): void {
       isLockedRef.current = document.pointerLockElement === screen
+      setIsLocked(isLockedRef.current)
     }
 
     return (): void => {

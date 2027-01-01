@@ -1,31 +1,19 @@
-import type { Resolution } from '@/types.ts'
-
-import { getPlatform } from '../../services'
-
 export async function checkPermission(device: 'camera' | 'microphone'): Promise<boolean> {
   try {
-    return await getPlatform().checkMediaPermission(device)
+    const status = await navigator.permissions.query({
+      name: device as PermissionName
+    })
+
+    return status.state === 'granted'
   } catch (error) {
     console.error(error)
     return false
   }
 }
 
-export async function requestCameraPermission(resolution?: Resolution): Promise<boolean> {
-  const platform = getPlatform()
-
+export async function requestCameraPermission() {
   try {
-    const granted = await platform.requestMediaPermission('camera')
-    if (granted) return true
-
-    // 某些平台（浏览器 / 非 macOS 桌面）需要真正打开一次设备才能完成授权
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        width: { ideal: resolution?.width || 1920 },
-        height: { ideal: resolution?.height || 1080 },
-        frameRate: { ideal: 60 }
-      }
-    })
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true })
     stream.getTracks().forEach((track) => track.stop())
     return true
   } catch (err: any) {
@@ -33,13 +21,8 @@ export async function requestCameraPermission(resolution?: Resolution): Promise<
   }
 }
 
-export async function requestMicrophonePermission(): Promise<boolean> {
-  const platform = getPlatform()
-
+export async function requestMicrophonePermission() {
   try {
-    const granted = await platform.requestMediaPermission('microphone')
-    if (granted) return true
-
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: {
         echoCancellation: false,

@@ -1,31 +1,64 @@
-import { getLayoutById } from './layouts'
+import { mouseJiggler } from '@/libs/mouse-jiggler'
+import { getDevice } from '@/services'
 
-/**
- * 目标布局无法输入某些字符。
- *
- * 粘贴/登录助手必须在发送任何按键之前失败：部分发送会造成"看起来成功、
- * 实际内容错误"（例如密码被截断），比直接报错危险得多。
- */
-export class LayoutMissingError extends Error {
-  readonly count: number
+import type { Stroke } from './layouts.windows.ts'
 
-  constructor(count: number) {
-    super(`layout-missing:${count}`)
-    this.name = 'LayoutMissingError'
-    this.count = count
+/** How long a key is held, in milliseconds */
+export const TYPING_SPEEDS = { fast: 15, normal: 30, slow: 90 }
+
+const RELEASED = [0, 0, 0, 0, 0, 0, 0, 0]
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** Type characters, given as the keys that each of them needs. */
+export async function typeStrokes(
+  characters: Stroke[][],
+  speed: number,
+  signal: AbortSignal,
+  onProgress: (typed: number) => void
+): Promise<void> {
+  const pause = getPause(speed)
+
+  try {
+    for (const [index, strokes] of characters.entries()) {
+      for (const { code, modifier } of strokes) {
+        if (signal.aborted) return
+        if (modifier) {
+          // The login screen of Windows misses a modifier that arrives together with the key
+          await getDevice().sendKeyboardData([modifier, 0, 0, 0, 0, 0, 0, 0])
+          await sleep(pause)
+        }
+        await getDevice().sendKeyboardData([modifier, 0, code, 0, 0, 0, 0, 0])
+        await sleep(speed)
+        await getDevice().sendKeyboardData(RELEASED)
+        await sleep(pause)
+      }
+      // Otherwise it could click somewhere else in the middle of the text
+      mouseJiggler.moveEventCallback()
+      onProgress(index + 1)
+    }
+  } finally {
+    await releaseAll()
   }
 }
 
-/** 校验 text 中所有字符都能由 layoutId 布局输入，否则抛出 LayoutMissingError。 */
-export function assertLayoutCanType(text: string, layoutId: string): void {
-  const layout = getLayoutById(layoutId)
+/** Seconds that typeStrokes takes at least */
+export function estimateTyping(characters: Stroke[][], speed: number): number {
+  const pause = getPause(speed)
+  const ms = characters
+    .flat()
+    .reduce((sum, { modifier }) => sum + speed + pause + (modifier ? pause : 0), 0)
+  return Math.ceil(ms / 1000)
+}
 
-  let missing = 0
-  for (const char of text) {
-    if (!layout[char]) missing++
-  }
+/** Between two keys, and between a modifier and its key */
+function getPause(speed: number): number {
+  return Math.ceil((speed * 2) / 3)
+}
 
-  if (missing > 0) {
-    throw new LayoutMissingError(missing)
-  }
+async function releaseAll(): Promise<void> {
+  // Fails if the port is gone, and then nothing is pressed
+  await getDevice()
+    .sendKeyboardData(RELEASED)
+    .catch(() => {})
 }

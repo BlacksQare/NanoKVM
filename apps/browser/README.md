@@ -1,31 +1,37 @@
-# NanoKVM-USB Browser
+# NanoKVM web app
 
-This is the NanoKVM-USB browser version project.
-
-Online website: [usbkvm.sipeed.com](https://usbkvm.sipeed.com).
+Live at [kvm.lisowski.dev](https://kvm.lisowski.dev). For what it does and how to use it, see the [main README](../../README.md).
 
 ## Development
 
+Needs Node.js 24 and pnpm 12. Run everything in the root of the repository:
+
 ```shell
-cd browser
 pnpm install
 pnpm dev
 ```
 
-## Deployment
+Then open `http://localhost:3001`. Before you push, run `pnpm typecheck && pnpm lint && pnpm test`.
 
-1. Execute `pnpm build` to build the project.
-2. Execute `pnpm install -g http-server` to install http-server.
-3. Execute `cd dist` to change working directory to `dist/` .
-4. Execute `http-server -p 8080 -a localhost` to run the service.
-5. Open the Chrome browser and visit `http://localhost:8080`.
+## Structure
 
-### Deploy in Docker
+The structure is that of [sipeed/NanoKVM-USB](https://github.com/sipeed/NanoKVM-USB), without its desktop apps.
+
+| Folder          |                                                                     |
+| --------------- | ------------------------------------------------------------------- |
+| `packages/core` | The protocol of the keyboard and mouse chip                         |
+| `packages/ui`   | The interface                                                       |
+| `apps/browser`  | The web app: serial port access, manifest, icons and service worker |
+
+To take over changes from upstream:
 
 ```shell
-git clone https://github.com/sipeed/NanoKVM-USB.git
-cd NanoKVM-USB
-docker-compose up -d
+git fetch https://github.com/sipeed/NanoKVM-USB main
+git merge FETCH_HEAD
 ```
 
-Then visit `http://localhost:9000` in your browser.
+The toolbar, panels and dialogs are our own, so changes to upstream's menus have to be carried over by hand.
+
+## Deployment
+
+Every push to `main` is deployed to [kvm.lisowski.dev](https://kvm.lisowski.dev) from the `Dockerfile` in the root of the repository. To host it elsewhere, use that image or serve `apps/browser/dist/` with any static web server over HTTPS.

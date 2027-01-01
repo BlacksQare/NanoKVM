@@ -1,179 +1,59 @@
-name: Build Browser and Desktop Apps
+name: Build Web Application
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-*.yaml'
+      - '.github/workflows/build.yml'
   pull_request:
     branches:
       - main
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-*.yaml'
+      - '.github/workflows/build.yml'
 
 env:
   NODE_VERSION: '24'
-  # pnpm 版本统一由根 package.json 的 packageManager 决定，避免重复指定导致版本冲突
-
-# 同一分支的重复 push / PR 只保留最新一次构建
-concurrency:
-  group: build-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
-  quality:
-    name: Quality (lint / format / typecheck / test)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Check formatting
-        run: pnpm format:check
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Unit tests
-        run: pnpm test
-
   build-browser:
     name: Build Browser Bundle
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check types, code and tests
+        run: pnpm typecheck && pnpm lint && pnpm test
+
       - name: Build static site
-        run: pnpm --filter @nanokvm/browser build
+        run: pnpm build
 
       - name: Upload browser dist
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: browser-dist
           path: apps/browser/dist
-          if-no-files-found: error
-
-  build-desktop:
-    name: Build Desktop (${{ matrix.target }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    env:
-      # 固定缓存目录，避免 Electron / electron-builder 每次重新下载工具链
-      ELECTRON_CACHE: ${{ github.workspace }}/.cache/electron
-      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: linux
-            arch: x64
-            build_script: build:linux
-            artifact_name: desktop-linux-x64
-          - os: windows-latest
-            target: windows
-            arch: x64
-            build_script: build:win
-            artifact_name: desktop-windows-x64
-          - os: macos-latest
-            target: macos-x64
-            arch: x64
-            build_script: build:mac-unsigned-x64
-          - os: macos-latest
-            target: macos-arm64
-            arch: arm64
-            build_script: build:mac-unsigned-arm64
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Cache Electron and electron-builder toolchains
-        uses: actions/cache@v6
-        with:
-          path: |
-            .cache/electron
-            .cache/electron-builder
-          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ matrix.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            electron-${{ runner.os }}-${{ runner.arch }}-${{ matrix.arch }}-
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - name: Install Linux build dependencies
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential python3 libudev-dev rpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build desktop package
-        if: matrix.os != 'macos-latest'
-        run: pnpm --filter @nanokvm/desktop run ${{ matrix.build_script }}
-
-      - name: Build desktop package (macOS, unsigned)
-        if: matrix.os == 'macos-latest'
-        env:
-          # CI 只验证 macOS 能构建；不签名、不公证，避免依赖发布证书
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: pnpm --filter @nanokvm/desktop run ${{ matrix.build_script }}
-
-      - name: Upload Linux/Windows installers
-        if: matrix.os != 'macos-latest'
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.artifact_name }}
-          path: |
-            apps/desktop/dist/*.exe
-            apps/desktop/dist/*.AppImage
-            apps/desktop/dist/*.deb
-            apps/desktop/dist/*.rpm
-            apps/desktop/dist/latest*.yml
-          if-no-files-found: error
-
-      - name: Upload macOS installers
-        if: matrix.os == 'macos-latest'
-        uses: actions/upload-artifact@v7
-        with:
-          name: desktop-macos-${{ matrix.arch }}
-          path: |
-            apps/desktop/dist/*-${{ matrix.arch }}.dmg
-            apps/desktop/dist/*-${{ matrix.arch }}.zip
-            apps/desktop/dist/latest*.yml
           if-no-files-found: error

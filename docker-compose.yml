@@ -3,7 +3,7 @@ services:
     build:
       context: ./
       dockerfile: Dockerfile
-    image: sipeed/nanokvm-usb:latest
+    image: nanokvm-web:latest
     container_name: nanokvm-usb
     ports:
       - '9000:80'

@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 
-import { pasteStateAtom } from '@/components/paste-dialog'
-import { isKeyboardEnableAtom } from '@/jotai/keyboard'
+import { isKeyboardEnableAtom, pasteTextAtom } from '@/jotai/keyboard'
 import { getOperatingSystem } from '@/libs/browser'
+import { readClipboard } from '@/libs/browser/clipboard.ts'
 import { KeyboardReport } from '@/libs/keyboard/keyboard.ts'
 import { isModifier } from '@/libs/keyboard/keymap.ts'
-import { learnFromKeyEvent } from '@/libs/keyboard/layouts.ts'
+import { mouseJiggler } from '@/libs/mouse-jiggler'
 import { getDevice } from '@/services'
 
 interface AltGrState {
@@ -19,7 +19,7 @@ const ALTGR_THRESHOLD_MS = 10
 export const Keyboard = () => {
   const os = getOperatingSystem()
   const isKeyboardEnabled = useAtomValue(isKeyboardEnableAtom)
-  const pasteState = useAtomValue(pasteStateAtom)
+  const setPasteText = useSetAtom(pasteTextAtom)
 
   const keyboardRef = useRef(new KeyboardReport())
   const pressedKeys = useRef(new Set<string>())
@@ -29,7 +29,7 @@ export const Keyboard = () => {
   // Track whether keyboard should be active (use ref to avoid closure issues)
   const shouldCaptureRef = useRef(true)
   const wasCaptureDisabled = useRef(false)
-  const newShouldCapture = isKeyboardEnabled && !pasteState.isOpen
+  const newShouldCapture = isKeyboardEnabled
 
   // Detect when capture is re-enabled (dialog closed)
   if (newShouldCapture && !shouldCaptureRef.current) {
@@ -68,6 +68,12 @@ export const Keyboard = () => {
         return
       }
 
+      if (event.ctrlKey && event.shiftKey && event.code === 'Insert') {
+        event.preventDefault()
+        setPasteText(await readClipboard())
+        return
+      }
+
       // Skip during IME composition
       if (isComposing.current || event.isComposing) return
 
@@ -94,9 +100,6 @@ export const Keyboard = () => {
       }
 
       pressedKeys.current.add(code)
-
-      // Learn character mappings for paste feature
-      learnFromKeyEvent(event)
 
       await handleKeyEvent({ type: 'keydown', code })
     }
@@ -206,7 +209,7 @@ export const Keyboard = () => {
 
       releaseKeys()
     }
-  }, [isKeyboardEnabled, pasteState.isOpen])
+  }, [isKeyboardEnabled])
 
   function normalizeKeyCode(event: KeyboardEvent, os?: string): string {
     if (event.code) {
@@ -239,6 +242,7 @@ export const Keyboard = () => {
   async function handleKeyEvent(event: { type: 'keydown' | 'keyup'; code: string }): Promise<void> {
     const kb = keyboardRef.current
     const report = event.type === 'keydown' ? kb.keyDown(event.code) : kb.keyUp(event.code)
+    mouseJiggler.moveEventCallback()
 
     try {
       await getDevice().sendKeyboardData(report)

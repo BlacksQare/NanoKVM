@@ -23,7 +23,6 @@ if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(targetVersion)) {
 const packagePaths = [
   'package.json',
   'apps/browser/package.json',
-  'apps/desktop/package.json',
   'packages/core/package.json',
   'packages/ui/package.json',
   'tools/lint/package.json'
